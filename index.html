@@ -231,6 +231,8 @@
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
     border: 1px solid #e2e8f0;
     margin-bottom: 24px;
+    /* 平滑滾動時的偏移，避免頂部被切 */
+    scroll-margin-top: 20px;
   }
 
   .qr-panel .qr-title {
@@ -242,6 +244,7 @@
     padding: 6px 26px;
     border-radius: 40px;
     letter-spacing: 0.03em;
+    text-align: center;
   }
 
   .qr-canvas-wrapper {
@@ -356,7 +359,7 @@
     </div>
   </div>
 
-  <!-- 底部首頁按鈕 (始終存在，但首頁時可隱藏，依需求保留) -->
+  <!-- 底部首頁按鈕 (始終存在) -->
   <div class="footer-home-btn" id="footerHomeBtnContainer">
     <button class="btn-home" id="footerHomeBtn" type="button">
       🏠 回到首頁
@@ -410,14 +413,14 @@
         name: 'BOEING PIN',
         icon: '🔩',
         colorClass: 'card-boeing',
-        items: ['KH-B1','KH-B2','KH-B3','KH-B4','KH-B5','KH-B6']  // 過濾掉空字串
+        items: ['KH-B1','KH-B2','KH-B3','KH-B4','KH-B5','KH-B6']
       }
     ];
 
     // ---------- 狀態 ----------
-    let currentCategory = null;      // 當前選中的分類物件
-    let currentItemValue = null;    // 當前選中的品項值 (用於 QR)
-    let qrInstance = null;          // QRCode 實例 (若使用 QRCode 庫)
+    let currentCategory = null;
+    let currentItemValue = null;
+    let qrInstance = null;
 
     // ---------- DOM 元素 ----------
     const homeView = document.getElementById('homeView');
@@ -445,36 +448,31 @@
 
     // 回到首頁
     function goHome() {
-      // 隱藏詳細頁，顯示首頁
       homeView.classList.remove('hidden');
       detailView.classList.add('hidden');
-      // 清除選中狀態
       currentCategory = null;
       clearQR();
-      // 重新渲染六宮格（確保清除 active 狀態）
       renderCategories();
-      // 更新底部按鈕容器(首頁時可以不用特別隱藏，保持一顆首頁按鈕，但點了也是回首頁)
       footerHomeBtnContainer.classList.remove('hidden');
+      // 回到頂部
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // 顯示某個分類的品項列表
     function showCategory(category) {
       currentCategory = category;
-      // 切換視圖
       homeView.classList.add('hidden');
       detailView.classList.remove('hidden');
 
-      // 設定標題
       detailTitle.textContent = `${category.name}  (${category.items.length} 項)`;
 
-      // 清空 QR 區域
       clearQR();
 
-      // 渲染品項方塊
       renderItems(category);
 
-      // 底部首頁按鈕依然可見
       footerHomeBtnContainer.classList.remove('hidden');
+      // 切換到分類頁時回到頂部
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // 渲染首頁六個分類方塊
@@ -503,7 +501,6 @@
     // 渲染品項方塊（每個都是按鈕）
     function renderItems(category) {
       itemsGrid.innerHTML = '';
-      // 過濾掉空字串或null（以防萬一）
       const validItems = category.items.filter(v => v && v.trim() !== '');
       if (validItems.length === 0) {
         itemsGrid.innerHTML = '<div class="err">此分類暫無品項</div>';
@@ -521,10 +518,8 @@
           <span class="item-qr-indicator">QR</span>
         `;
 
-        // 點擊事件：生成 QR Code
         tile.addEventListener('click', (e) => {
           e.stopPropagation();
-          // 移除其他 tile 的 active 樣式
           document.querySelectorAll('.item-tile.active').forEach(el => el.classList.remove('active'));
           tile.classList.add('active');
           generateQRForItem(itemValue, category.name);
@@ -541,11 +536,9 @@
       });
     }
 
-    // 生成 QR Code 並顯示
+    // 生成 QR Code 並顯示（並自動滾動到 QR 區域）
     function generateQRForItem(itemValue, categoryName) {
-      // 若 QR 函式庫尚未載入，嘗試等待
       if (!window.QRCode) {
-        // 嘗試動態加載備援 (僅一次)
         if (!window._qrFallbackLoading) {
           window._qrFallbackLoading = true;
           const s = document.createElement('script');
@@ -557,6 +550,7 @@
           s.onerror = () => {
             qrCanvasWrapper.innerHTML = '<div class="err">QR 函式庫載入失敗，請檢查網路或重新整理</div>';
             qrPanel.classList.remove('hidden');
+            scrollToQR();
           };
           document.head.appendChild(s);
         } else {
@@ -565,14 +559,12 @@
         return;
       }
 
-      // 清除前一個 QR
       if (qrInstance) {
         qrInstance.clear();
         qrInstance = null;
       }
-      qrCanvasWrapper.innerHTML = ''; // 清空占位符
+      qrCanvasWrapper.innerHTML = '';
 
-      // 創建 QR Code
       try {
         qrInstance = new QRCode(qrCanvasWrapper, {
           text: itemValue,
@@ -590,38 +582,44 @@
         qrCanvasWrapper.innerHTML = `<div class="err">QR 產生失敗：${e.message || e}</div>`;
         qrPanel.classList.remove('hidden');
       }
+
+      // ★★★ 關鍵：自動滾動到 QR Code 區域，方便人員直接掃描 ★★★
+      scrollToQR();
     }
 
-    // ---------- 事件綁定：回到首頁 ----------
+    // 平滑滾動到 QR 面板
+    function scrollToQR() {
+      // 等 DOM 更新完成再滾動，確保位置正確
+      requestAnimationFrame(() => {
+        qrPanel.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'  // 讓 QR 面板置中，視覺更舒服
+        });
+      });
+    }
+
+    // ---------- 事件綁定 ----------
     backToHomeBtn.addEventListener('click', goHome);
     footerHomeBtn.addEventListener('click', goHome);
 
     // ---------- 初始化 ----------
     function init() {
       renderCategories();
-      // 首頁狀態
       homeView.classList.remove('hidden');
       detailView.classList.add('hidden');
-      footerHomeBtnContainer.classList.remove('hidden'); // 底部按鈕存在
-      // 若 QR 函式庫載入失敗，稍後點擊時會嘗試備援，此處不主動顯示錯誤
+      footerHomeBtnContainer.classList.remove('hidden');
     }
 
-    // 等待 QRCode 函式庫載入 (若有主 CDN 失敗則使用備援，但不阻塞畫面)
     if (window.QRCode) {
       init();
     } else {
-      // 動態載入備援，但先顯示畫面
       init();
       const s = document.createElement('script');
       s.src = 'https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js';
       s.onload = () => console.log('備援 QR 函式庫載入完成');
-      s.onerror = () => {
-        console.warn('備援 QR 函式庫載入失敗，QR 功能可能無法使用');
-      };
+      s.onerror = () => console.warn('備援 QR 函式庫載入失敗');
       document.head.appendChild(s);
     }
-
-    // 額外安全：如果使用者點擊時 QRCode 還未就緒，已處理動態加載
   })();
 </script>
 </body>
