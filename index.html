@@ -31,19 +31,49 @@
     flex-direction: column;
   }
 
-  /* 主標題 */
   .main-title {
     text-align: center;
     font-weight: 700;
     font-size: 1.9rem;
     letter-spacing: 0.04em;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
     color: #1e2a3a;
     border-bottom: 3px solid #cbd5e0;
     padding-bottom: 12px;
   }
 
-  /* 六宮格容器 */
+  .admin-entry {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 26px;
+  }
+
+  .btn-admin {
+    background: #4a5568;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 34px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 6px 14px rgba(74, 85, 104, 0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-admin:hover {
+    background: #2d3748;
+    box-shadow: 0 8px 18px rgba(74, 85, 104, 0.35);
+  }
+
+  .btn-admin:active {
+    transform: scale(0.97);
+  }
+
   .grid-6 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -64,7 +94,6 @@
     }
   }
 
-  /* 方形卡片 */
   .category-card {
     aspect-ratio: 1 / 1;
     border-radius: 24px;
@@ -96,22 +125,19 @@
     transform: scale(0.98);
   }
 
-  /* 不同裝備顏色 */
-  .card-walkie { background: #2b6e9e; }      /* 對講機 - 深藍 */
-  .card-flashlight { background: #e67e22; }  /* 手電筒 - 橘色 */
-  .card-ipad { background: #6c5b7b; }        /* iPad - 紫灰 */
-  .card-headset { background: #3a9b7e; }     /* 耳機 - 翠綠 */
-  .card-aibus { background: #b03e4e; }       /* AIBUS PIN - 酒紅 */
-  .card-boeing { background: #2c3e50; }      /* BOEING PIN - 深灰藍 */
+  .card-walkie { background: #2b6e9e; }
+  .card-flashlight { background: #e67e22; }
+  .card-ipad { background: #6c5b7b; }
+  .card-headset { background: #3a9b7e; }
+  .card-aibus { background: #b03e4e; }
+  .card-boeing { background: #2c3e50; }
 
-  /* 卡片上的小圖示(用文字表示) */
   .card-icon {
     font-size: 2.4rem;
     margin-bottom: 8px;
     filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
   }
 
-  /* 內容頁面 (品項列表) */
   .items-section {
     background: #ffffff;
     border-radius: 24px;
@@ -163,14 +189,12 @@
     background: #e2e8f0;
   }
 
-  /* 品項方塊網格 */
   .items-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
     gap: 14px;
   }
 
-  /* 每個品項按鈕（方塊） */
   .item-tile {
     background: #f7fafc;
     border: 2px solid #e2e8f0;
@@ -220,7 +244,6 @@
     letter-spacing: 0.02em;
   }
 
-  /* QR 顯示區 */
   .qr-panel {
     display: flex;
     flex-direction: column;
@@ -231,7 +254,6 @@
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
     border: 1px solid #e2e8f0;
     margin-bottom: 24px;
-    /* 平滑滾動時的偏移，避免頂部被切 */
     scroll-margin-top: 20px;
   }
 
@@ -276,7 +298,6 @@
     padding: 20px;
   }
 
-  /* 底部首頁按鈕 (固定於底部) */
   .footer-home-btn {
     display: flex;
     justify-content: center;
@@ -323,9 +344,321 @@
     width: 100%;
   }
 
-  /* 隱藏工具類 */
   .hidden {
     display: none !important;
+  }
+
+  .admin-view {
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    padding: 28px 26px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 24px;
+  }
+
+  .admin-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-bottom: 22px;
+  }
+
+  .admin-header h2 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #1e2a3a;
+    margin-right: auto;
+  }
+
+  .admin-desc {
+    font-size: 0.95rem;
+    color: #4a5568;
+    margin-bottom: 22px;
+    line-height: 1.7;
+    background: #f7fafc;
+    border-radius: 12px;
+    padding: 14px 18px;
+    border-left: 5px solid #4a5568;
+  }
+
+  .admin-select-all-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    background: #edf2f7;
+    border-radius: 12px;
+    flex-wrap: wrap;
+  }
+
+  .admin-select-all-row label {
+    font-weight: 600;
+    color: #2d3748;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .admin-select-all-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #2b6e9e;
+    cursor: pointer;
+  }
+
+  .admin-category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+
+  .admin-cat-card {
+    border-radius: 18px;
+    padding: 18px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  }
+
+  .admin-cat-card:hover {
+    border-color: #a0aec0;
+    background: #f7fafc;
+  }
+
+  .admin-cat-card.selected {
+    border-color: #2b6e9e;
+    background: #ebf4ff;
+    box-shadow: 0 0 0 3px rgba(43, 110, 158, 0.12);
+  }
+
+  .admin-cat-card .cat-color-bar {
+    width: 14px;
+    height: 48px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .admin-cat-card .cat-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: #2b6e9e;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .admin-cat-card .cat-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .admin-cat-card .cat-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #1e2a3a;
+  }
+
+  .admin-cat-card .cat-count {
+    font-size: 0.82rem;
+    color: #718096;
+  }
+
+  .bar-walkie { background: #2b6e9e; }
+  .bar-flashlight { background: #e67e22; }
+  .bar-ipad { background: #6c5b7b; }
+  .bar-headset { background: #3a9b7e; }
+  .bar-aibus { background: #b03e4e; }
+  .bar-boeing { background: #2c3e50; }
+
+  .admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .btn-primary {
+    background: #2b6e9e;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 13px 34px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 6px 14px rgba(43, 110, 158, 0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    background: #1f5478;
+    box-shadow: 0 8px 18px rgba(43, 110, 158, 0.35);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary:disabled {
+    background: #a0aec0;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: #2d3748;
+    border: none;
+    border-radius: 50px;
+    padding: 13px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-secondary:hover {
+    background: #cbd5e0;
+  }
+
+  .admin-preview {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 2px dashed #e2e8f0;
+  }
+
+  .admin-preview h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 16px;
+  }
+
+  .preview-card {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .preview-card .preview-qr {
+    width: 100%;
+    max-width: 100px;
+    aspect-ratio: 1/1;
+    background: #fff;
+    padding: 4px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .preview-card .preview-qr canvas,
+  .preview-card .preview-qr img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
+
+  .preview-card .preview-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1a202c;
+    word-break: break-word;
+    line-height: 1.2;
+  }
+
+  .downloading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 42, 58, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(3px);
+  }
+
+  .downloading-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 34px 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  }
+
+  .spinner {
+    width: 46px;
+    height: 46px;
+    border: 5px solid #e2e8f0;
+    border-top-color: #2b6e9e;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .downloading-box p {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    .admin-category-grid {
+      grid-template-columns: 1fr;
+    }
+    .admin-actions {
+      flex-direction: column;
+    }
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      justify-content: center;
+    }
+    .downloading-box {
+      padding: 26px 30px;
+    }
   }
 </style>
 </head>
@@ -335,6 +668,14 @@
   <!-- 主畫面 (六宮格) -->
   <div id="homeView">
     <h1 class="main-title">裝備借用QR CODE 生成系統</h1>
+
+    <!-- 管理者輸出模式入口 -->
+    <div class="admin-entry">
+      <button class="btn-admin" id="adminEntryBtn" type="button">
+        🛠️ 管理者輸出模式
+      </button>
+    </div>
+
     <div class="grid-6" id="categoryGrid"></div>
   </div>
 
@@ -359,7 +700,51 @@
     </div>
   </div>
 
-  <!-- 底部首頁按鈕 (始終存在) -->
+  <!-- 管理者輸出模式頁面 -->
+  <div id="adminView" class="hidden">
+    <div class="admin-view">
+      <div class="admin-header">
+        <h2>🛠️ 管理者輸出模式</h2>
+        <button class="back-to-home-btn" id="adminBackBtn" type="button">
+          ← 返回首頁
+        </button>
+      </div>
+
+      <div class="admin-desc">
+        勾選要下載的裝備類別，系統將為該類別的每一組編號產生 QR Code 圖片（PNG 格式），並打包成 ZIP 檔下載。<br>
+        可一次全選六類，或只挑選需要的類別。
+      </div>
+
+      <!-- 全選列 -->
+      <div class="admin-select-all-row">
+        <label>
+          <input type="checkbox" id="selectAllCheckbox"> 全選 / 取消全選
+        </label>
+        <span id="selectedCountText" style="color:#4a5568;font-size:0.9rem;">已選擇 0 類</span>
+      </div>
+
+      <!-- 分類勾選卡片 -->
+      <div class="admin-category-grid" id="adminCategoryGrid"></div>
+
+      <!-- 操作按鈕 -->
+      <div class="admin-actions">
+        <button class="btn-primary" id="downloadSelectedBtn" type="button">
+          ⬇️ 下載勾選項目
+        </button>
+        <button class="btn-primary" id="downloadAllBtn" type="button">
+          ⬇️ 下載全部六類
+        </button>
+      </div>
+
+      <!-- QR 預覽區 -->
+      <div class="admin-preview hidden" id="adminPreviewSection">
+        <h3>📋 QR Code 預覽（勾選的類別）</h3>
+        <div class="preview-grid" id="adminPreviewGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部首頁按鈕 -->
   <div class="footer-home-btn" id="footerHomeBtnContainer">
     <button class="btn-home" id="footerHomeBtn" type="button">
       🏠 回到首頁
@@ -367,24 +752,37 @@
   </div>
 </div>
 
-<!-- QRCode 函式庫 CDN (主 + 備援) -->
+<!-- 下載中遮罩 (預設隱藏) -->
+<div class="downloading-overlay hidden" id="downloadingOverlay">
+  <div class="downloading-box">
+    <div class="spinner"></div>
+    <p id="downloadingText">正在產生 QR Code 並打包中…</p>
+  </div>
+</div>
+
+<!-- JSZip 用於打包 ZIP -->
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<!-- QRCode 函式庫 -->
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
   (function() {
-    // ---------- 裝備資料 ----------
+    // ---------- 裝備資料（已修正錯字） ----------
     const CATEGORIES = [
       {
         id: 'walkie',
         name: '對講機',
         icon: '📻',
         colorClass: 'card-walkie',
-        items: ['KH-W1','KH-W2','KH-W3','KH-W4','KW-W5','KH-W6','KH-W7','KH-W8','KH-W9','KH-W10','KH-W11','KH-W12','KH-W13','KH-W14','KH-W15','KH-W16']
+        barClass: 'bar-walkie',
+        // KW-W5 → KH-W5
+        items: ['KH-W1','KH-W2','KH-W3','KH-W4','KH-W5','KH-W6','KH-W7','KH-W8','KH-W9','KH-W10','KH-W11','KH-W12','KH-W13','KH-W14','KH-W15','KH-W16']
       },
       {
         id: 'flashlight',
         name: '手電筒',
         icon: '🔦',
         colorClass: 'card-flashlight',
+        barClass: 'bar-flashlight',
         items: ['KH-L1','KH-L2','KH-L3','KH-L4','KH-L5','KH-L6','KH-L7','KH-L8','KH-L9','KH-L10','KH-L11','KH-L12','KH-L13','KH-L14','KH-L15']
       },
       {
@@ -392,13 +790,16 @@
         name: 'IPAD',
         icon: '📱',
         colorClass: 'card-ipad',
-        items: ['PC40600','PC40601','PC40602','PC40603','PC40604','PC40605','C40606','PC40607','PC40608','PC40609']
+        barClass: 'bar-ipad',
+        // C40606 → PC40606
+        items: ['PC40600','PC40601','PC40602','PC40603','PC40604','PC40605','PC40606','PC40607','PC40608','PC40609']
       },
       {
         id: 'headset',
         name: '耳機',
         icon: '🎧',
         colorClass: 'card-headset',
+        barClass: 'bar-headset',
         items: ['KH-H1','KH-H2','KH-H3','KH-H4','KH-H7','R111','KH-AW1','KH-AW2','KH-AW3','KH-AW4','KH-AW5','KH-AW6','KH-AW7','KH-AW8','KH-AW9','KH-AW10','KH-AW11']
       },
       {
@@ -406,6 +807,7 @@
         name: 'AIBUS PIN',
         icon: '📌',
         colorClass: 'card-aibus',
+        barClass: 'bar-aibus',
         items: ['KH-A1','KH-A2','KH-A3','KH-A4','KH-A5','KH-A6','KH-A7','KH-A8','KH-A9']
       },
       {
@@ -413,6 +815,7 @@
         name: 'BOEING PIN',
         icon: '🔩',
         colorClass: 'card-boeing',
+        barClass: 'bar-boeing',
         items: ['KH-B1','KH-B2','KH-B3','KH-B4','KH-B5','KH-B6']
       }
     ];
@@ -421,10 +824,12 @@
     let currentCategory = null;
     let currentItemValue = null;
     let qrInstance = null;
+    const selectedCategoryIds = new Set();
 
     // ---------- DOM 元素 ----------
     const homeView = document.getElementById('homeView');
     const detailView = document.getElementById('detailView');
+    const adminView = document.getElementById('adminView');
     const categoryGrid = document.getElementById('categoryGrid');
     const detailTitle = document.getElementById('detailTitle');
     const itemsGrid = document.getElementById('itemsGrid');
@@ -434,6 +839,18 @@
     const backToHomeBtn = document.getElementById('backToHomeBtn');
     const footerHomeBtn = document.getElementById('footerHomeBtn');
     const footerHomeBtnContainer = document.getElementById('footerHomeBtnContainer');
+
+    const adminEntryBtn = document.getElementById('adminEntryBtn');
+    const adminBackBtn = document.getElementById('adminBackBtn');
+    const adminCategoryGrid = document.getElementById('adminCategoryGrid');
+    const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+    const selectedCountText = document.getElementById('selectedCountText');
+    const downloadSelectedBtn = document.getElementById('downloadSelectedBtn');
+    const downloadAllBtn = document.getElementById('downloadAllBtn');
+    const adminPreviewSection = document.getElementById('adminPreviewSection');
+    const adminPreviewGrid = document.getElementById('adminPreviewGrid');
+    const downloadingOverlay = document.getElementById('downloadingOverlay');
+    const downloadingText = document.getElementById('downloadingText');
 
     // ---------- 輔助函式 ----------
     function clearQR() {
@@ -446,36 +863,33 @@
       qrPanel.classList.add('hidden');
     }
 
-    // 回到首頁
-    function goHome() {
-      homeView.classList.remove('hidden');
+    function showPage(page) {
+      homeView.classList.add('hidden');
       detailView.classList.add('hidden');
+      adminView.classList.add('hidden');
+      if (page === 'home') homeView.classList.remove('hidden');
+      if (page === 'detail') detailView.classList.remove('hidden');
+      if (page === 'admin') adminView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
       currentCategory = null;
       clearQR();
       renderCategories();
+      showPage('home');
       footerHomeBtnContainer.classList.remove('hidden');
-      // 回到頂部
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 顯示某個分類的品項列表
     function showCategory(category) {
       currentCategory = category;
-      homeView.classList.add('hidden');
-      detailView.classList.remove('hidden');
-
       detailTitle.textContent = `${category.name}  (${category.items.length} 項)`;
-
       clearQR();
-
       renderItems(category);
-
+      showPage('detail');
       footerHomeBtnContainer.classList.remove('hidden');
-      // 切換到分類頁時回到頂部
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 渲染首頁六個分類方塊
     function renderCategories() {
       categoryGrid.innerHTML = '';
       CATEGORIES.forEach(cat => {
@@ -498,7 +912,6 @@
       });
     }
 
-    // 渲染品項方塊（每個都是按鈕）
     function renderItems(category) {
       itemsGrid.innerHTML = '';
       const validItems = category.items.filter(v => v && v.trim() !== '');
@@ -536,7 +949,6 @@
       });
     }
 
-    // 生成 QR Code 並顯示（並自動滾動到 QR 區域）
     function generateQRForItem(itemValue, categoryName) {
       if (!window.QRCode) {
         if (!window._qrFallbackLoading) {
@@ -583,30 +995,251 @@
         qrPanel.classList.remove('hidden');
       }
 
-      // ★★★ 關鍵：自動滾動到 QR Code 區域，方便人員直接掃描 ★★★
       scrollToQR();
     }
 
-    // 平滑滾動到 QR 面板
     function scrollToQR() {
-      // 等 DOM 更新完成再滾動，確保位置正確
       requestAnimationFrame(() => {
-        qrPanel.scrollIntoView({
-          behavior: 'smooth',
-          block: 'center'  // 讓 QR 面板置中，視覺更舒服
+        qrPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+
+    // ========== 管理者輸出模式 ==========
+    function renderAdminCategories() {
+      adminCategoryGrid.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const card = document.createElement('div');
+        card.className = 'admin-cat-card' + (selectedCategoryIds.has(cat.id) ? ' selected' : '');
+        card.dataset.catId = cat.id;
+        card.innerHTML = `
+          <div class="cat-color-bar ${cat.barClass}"></div>
+          <input type="checkbox" class="cat-checkbox" ${selectedCategoryIds.has(cat.id) ? 'checked' : ''}>
+          <div class="cat-info">
+            <span class="cat-name">${cat.icon} ${cat.name}</span>
+            <span class="cat-count">${cat.items.length} 個編號</span>
+          </div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.type !== 'checkbox') {
+            toggleCategorySelection(cat.id);
+          }
+        });
+
+        const checkbox = card.querySelector('.cat-checkbox');
+        checkbox.addEventListener('change', (e) => {
+          e.stopPropagation();
+          toggleCategorySelection(cat.id);
+        });
+
+        adminCategoryGrid.appendChild(card);
+      });
+      updateSelectionUI();
+      updatePreview();
+    }
+
+    function toggleCategorySelection(catId) {
+      if (selectedCategoryIds.has(catId)) {
+        selectedCategoryIds.delete(catId);
+      } else {
+        selectedCategoryIds.add(catId);
+      }
+      renderAdminCategories();
+    }
+
+    function updateSelectionUI() {
+      const total = CATEGORIES.length;
+      const count = selectedCategoryIds.size;
+      selectedCountText.textContent = `已選擇 ${count} 類`;
+
+      if (count === 0) {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.indeterminate = false;
+      } else if (count === total) {
+        selectAllCheckbox.checked = true;
+        selectAllCheckbox.indeterminate = false;
+      } else {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.indeterminate = true;
+      }
+
+      downloadSelectedBtn.disabled = count === 0;
+    }
+
+    function updatePreview() {
+      if (selectedCategoryIds.size === 0) {
+        adminPreviewSection.classList.add('hidden');
+        adminPreviewGrid.innerHTML = '';
+        return;
+      }
+
+      adminPreviewSection.classList.remove('hidden');
+      adminPreviewGrid.innerHTML = '';
+
+      CATEGORIES.forEach(cat => {
+        if (!selectedCategoryIds.has(cat.id)) return;
+        cat.items.forEach(itemValue => {
+          const card = document.createElement('div');
+          card.className = 'preview-card';
+
+          const qrWrap = document.createElement('div');
+          qrWrap.className = 'preview-qr';
+          card.appendChild(qrWrap);
+
+          if (window.QRCode) {
+            try {
+              new QRCode(qrWrap, {
+                text: itemValue,
+                width: 160,
+                height: 160,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.M
+              });
+            } catch (e) {
+              qrWrap.innerHTML = '<div style="font-size:0.6rem;color:#b00;">ERR</div>';
+            }
+          } else {
+            qrWrap.innerHTML = '<div style="font-size:0.6rem;color:#718096;">載入中</div>';
+          }
+
+          const label = document.createElement('div');
+          label.className = 'preview-label';
+          label.textContent = itemValue;
+          card.appendChild(label);
+
+          adminPreviewGrid.appendChild(card);
         });
       });
     }
 
-    // ---------- 事件綁定 ----------
+    selectAllCheckbox.addEventListener('change', (e) => {
+      if (e.target.checked) {
+        CATEGORIES.forEach(cat => selectedCategoryIds.add(cat.id));
+      } else {
+        selectedCategoryIds.clear();
+      }
+      renderAdminCategories();
+    });
+
+    downloadSelectedBtn.addEventListener('click', () => {
+      if (selectedCategoryIds.size === 0) return;
+      const categoriesToDownload = CATEGORIES.filter(c => selectedCategoryIds.has(c.id));
+      downloadCategories(categoriesToDownload, '已勾選裝備');
+    });
+
+    downloadAllBtn.addEventListener('click', () => {
+      downloadCategories(CATEGORIES, '全部裝備');
+    });
+
+    async function downloadCategories(categories, label) {
+      if (!window.QRCode) {
+        alert('QR Code 函式庫尚未載入完成，請稍後再試。');
+        return;
+      }
+      if (!window.JSZip) {
+        alert('JSZip 打包函式庫尚未載入完成，請確認網路連線後重新整理。');
+        return;
+      }
+
+      downloadingText.textContent = `正在產生「${label}」的 QR Code…`;
+      downloadingOverlay.classList.remove('hidden');
+
+      await new Promise(r => setTimeout(r, 80));
+
+      try {
+        const zip = new JSZip();
+
+        for (const cat of categories) {
+          const folder = zip.folder(cat.name);
+          if (!folder) continue;
+
+          for (const itemValue of cat.items) {
+            const dataUrl = await generateQRDataURL(itemValue, 480);
+            if (dataUrl) {
+              folder.file(`${itemValue}.png`, dataUrl.split(',')[1], { base64: true });
+            }
+          }
+        }
+
+        downloadingText.textContent = '正在打包 ZIP 檔案…';
+        const blob = await zip.generateAsync({ type: 'blob' });
+
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}`;
+        const zipName = `裝備QR_${label}_${dateStr}.zip`;
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = zipName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+        downloadingText.textContent = '下載完成！';
+        setTimeout(() => downloadingOverlay.classList.add('hidden'), 600);
+      } catch (err) {
+        console.error('下載失敗', err);
+        downloadingOverlay.classList.add('hidden');
+        alert('產生 QR Code 時發生錯誤：' + (err.message || err));
+      }
+    }
+
+    function generateQRDataURL(text, size) {
+      return new Promise((resolve) => {
+        const tmp = document.createElement('div');
+        tmp.style.position = 'fixed';
+        tmp.style.left = '-9999px';
+        tmp.style.top = '0';
+        document.body.appendChild(tmp);
+
+        try {
+          new QRCode(tmp, {
+            text: text,
+            width: size,
+            height: size,
+            colorDark: '#000000',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } catch (e) {
+          document.body.removeChild(tmp);
+          resolve(null);
+          return;
+        }
+
+        setTimeout(() => {
+          const canvas = tmp.querySelector('canvas');
+          const img = tmp.querySelector('img');
+          let dataUrl = null;
+          if (canvas) {
+            dataUrl = canvas.toDataURL('image/png');
+          } else if (img && img.src) {
+            dataUrl = img.src;
+          }
+          document.body.removeChild(tmp);
+          resolve(dataUrl);
+        }, 60);
+      });
+    }
+
+    adminEntryBtn.addEventListener('click', () => {
+      selectedCategoryIds.clear();
+      renderAdminCategories();
+      showPage('admin');
+      footerHomeBtnContainer.classList.remove('hidden');
+    });
+
+    adminBackBtn.addEventListener('click', goHome);
+
     backToHomeBtn.addEventListener('click', goHome);
     footerHomeBtn.addEventListener('click', goHome);
 
-    // ---------- 初始化 ----------
     function init() {
       renderCategories();
-      homeView.classList.remove('hidden');
-      detailView.classList.add('hidden');
+      showPage('home');
       footerHomeBtnContainer.classList.remove('hidden');
     }
 
