@@ -54,10 +54,20 @@
     transition: transform 0.15s ease, box-shadow 0.2s ease; cursor: pointer; user-select: none;
     padding: 16px; font-weight: 700; font-size: 1.5rem; color: #fff;
     text-shadow: 0 2px 4px rgba(0,0,0,0.2); border: 2px solid rgba(255,255,255,0.3);
-    text-align: center; line-height: 1.3; word-break: break-word;
+    text-align: center; line-height: 1.3; word-break: break-word; position: relative;
   }
   .category-card:hover { transform: scale(1.02); box-shadow: 0 12px 22px rgba(0,0,0,0.18); }
   .category-card:active { transform: scale(0.98); }
+
+  /* 分類卡片上的已選數量徽章（購物車模式） */
+  .category-card .cat-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: #fff; color: #e67e22; border-radius: 50px;
+    padding: 2px 10px; font-size: 0.8rem; font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    display: none;
+  }
+  .category-card.has-cart .cat-badge { display: block; }
 
   .card-walkie { background: #2b6e9e; }
   .card-flashlight { background: #e67e22; }
@@ -587,7 +597,10 @@
 
     // 購物車狀態：Map<catId, Set<itemValue>>
     const cart = new Map();
-    let cartCurrentCategory = null; // 目前在購物車模式中瀏覽的分類
+    let cartCurrentCategory = null;
+
+    // 是否處於購物車模式（決定一般模式的行為）
+    let cartModeActive = false;
 
     // ---------- DOM 元素 ----------
     const homeView = document.getElementById('homeView');
@@ -662,7 +675,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // 回到「真正的首頁」（並離開購物車模式）
     function goHome() {
+      cartModeActive = false;
+      cartCurrentCategory = null;
       currentCategory = null;
       clearQR();
       renderCategories();
@@ -685,17 +701,40 @@
       CATEGORIES.forEach(cat => {
         const card = document.createElement('div');
         card.className = `category-card ${cat.colorClass}`;
+
+        // 購物車模式：顯示已選數量徽章
+        let badgeCount = 0;
+        if (cartModeActive && cart.has(cat.id)) badgeCount = cart.get(cat.id).size;
+        if (badgeCount > 0) card.classList.add('has-cart');
+
         card.setAttribute('role', 'button');
         card.setAttribute('tabindex', '0');
-        card.innerHTML = `<div class="card-icon">${cat.icon}</div><div>${cat.name}</div>`;
-        card.addEventListener('click', () => showCategory(cat));
+        card.innerHTML = `
+          <span class="cat-badge">${badgeCount}</span>
+          <div class="card-icon">${cat.icon}</div>
+          <div>${cat.name}</div>
+        `;
+
+        // 點擊行為依模式而定
+        card.addEventListener('click', () => {
+          if (cartModeActive) {
+            // 購物車模式：直接進入品項挑選（使用購物車的挑選畫面）
+            openCartCategory(cat);
+          } else {
+            showCategory(cat);
+          }
+        });
         card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showCategory(cat); }
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.click();
+          }
         });
         categoryGrid.appendChild(card);
       });
     }
 
+    // 一般模式：品項列表
     function renderItems(category) {
       itemsGrid.innerHTML = '';
       const validItems = category.items.filter(v => v && v.trim() !== '');
@@ -764,7 +803,9 @@
 
     // ========== 快速模式（購物車） ==========
     function enterCartMode() {
+      cartModeActive = true;
       cartCurrentCategory = null;
+      renderCategories(); // 更新首頁卡片（購物車模式）
       renderCartBar();
       renderCartCategoryGrid();
       cartCategoryView.classList.remove('hidden');
@@ -774,14 +815,23 @@
       footerHomeBtnContainer.classList.remove('hidden');
     }
 
+    // 購物車模式下的「回首頁」：回到首頁但保持在購物車模式
+    // 這樣使用者可以點選其他分類，選的號碼都會進入同一個購物車
+    function cartGoHome() {
+      // 保持 cartModeActive = true
+      cartCurrentCategory = null;
+      renderCategories(); // 更新首頁卡片（顯示已選數量徽章）
+      renderCartBar();
+      showPage('home');
+      footerHomeBtnContainer.classList.remove('hidden');
+    }
+
     function renderCartBar() {
-      // 計算總項目數
       let total = 0;
       cart.forEach(set => total += set.size);
       cartCountBadge.textContent = total;
       checkoutBtn.disabled = total === 0;
 
-      // 渲染 chips
       cartChips.innerHTML = '';
       if (total === 0) {
         const empty = document.createElement('span');
@@ -822,9 +872,12 @@
       cart.get(catId).delete(itemValue);
       if (cart.get(catId).size === 0) cart.delete(catId);
       renderCartBar();
-      // 若目前在品項挑選畫面，重新渲染該分類以更新勾選樣式
       if (cartCurrentCategory && cartCurrentCategory.id === catId) {
         renderCartItems(cartCurrentCategory);
+      }
+      // 若目前在首頁，更新首頁卡片徽章
+      if (!homeView.classList.contains('hidden')) {
+        renderCategories();
       }
     }
 
@@ -832,6 +885,7 @@
       cart.clear();
       renderCartBar();
       if (cartCurrentCategory) renderCartItems(cartCurrentCategory);
+      if (!homeView.classList.contains('hidden')) renderCategories();
     }
 
     // 渲染快速模式的分類卡片
@@ -855,13 +909,15 @@
       });
     }
 
-    // 進入某分類的品項挑選
+    // 進入某分類的品項挑選（購物車模式）
     function openCartCategory(category) {
       cartCurrentCategory = category;
       cartCategoryView.classList.add('hidden');
       checkoutView.classList.add('hidden');
       cartItemsView.classList.remove('hidden');
+      cartItemsView.classList.remove('hidden');
       renderCartItems(category);
+      showPage('cart');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -889,7 +945,7 @@
           } else {
             addToCart(category.id, itemValue);
           }
-          renderCartItems(category); // 重新渲染以更新樣式
+          renderCartItems(category);
         });
         tile.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tile.click(); }
@@ -914,7 +970,7 @@
       renderCartCategoryGrid();
     });
 
-    // 結帳：生成所有已選項目的 QR Code
+    // 結帳
     checkoutBtn.addEventListener('click', () => {
       let total = 0;
       cart.forEach(set => total += set.size);
@@ -927,13 +983,11 @@
         alert('QR Code 函式庫尚未載入完成，請稍後再試。');
         return;
       }
-      // 隱藏其他子畫面
       cartCategoryView.classList.add('hidden');
       cartItemsView.classList.add('hidden');
       checkoutView.classList.remove('hidden');
       checkoutGrid.innerHTML = '';
 
-      // 依分類順序產生 QR
       CATEGORIES.forEach(cat => {
         if (!cart.has(cat.id)) return;
         const set = cart.get(cat.id);
@@ -958,7 +1012,6 @@
 
           checkoutGrid.appendChild(card);
 
-          // 產生 QR
           try {
             new QRCode(qrWrap, {
               text: itemValue, width: 360, height: 360,
@@ -983,10 +1036,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // 結帳畫面回首頁
+    // 結帳畫面回首頁（清空購物車）
     checkoutBackToHomeBtn.addEventListener('click', () => {
-      // 清空購物車並回首頁
       cart.clear();
+      cartModeActive = false;
       renderCartBar();
       goHome();
     });
@@ -1226,6 +1279,7 @@
 
     // 進入管理者模式
     adminEntryBtn.addEventListener('click', () => {
+      cartModeActive = false;
       selectedCategoryIds.clear();
       renderAdminCategories();
       showPage('admin');
@@ -1234,7 +1288,18 @@
 
     adminBackBtn.addEventListener('click', goHome);
     backToHomeBtn.addEventListener('click', goHome);
-    footerHomeBtn.addEventListener('click', goHome);
+
+    // 底部「回到首頁」按鈕：若在購物車模式中，回到首頁但保留購物車模式
+    footerHomeBtn.addEventListener('click', () => {
+      if (cartModeActive && !cartView.classList.contains('hidden')) {
+        cartGoHome();
+      } else if (cartModeActive && !homeView.classList.contains('hidden')) {
+        // 已經在首頁且購物車模式，維持現狀
+        cartGoHome();
+      } else {
+        goHome();
+      }
+    });
 
     // 進入快速模式
     cartEntryBtn.addEventListener('click', enterCartMode);
