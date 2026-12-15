@@ -331,7 +331,6 @@
     padding: 26px 22px; margin-bottom: 24px; border: 1px solid #e2e8f0;
   }
 
-  /* 品項挑選頁面內的操作列（返回首頁 + 結帳） */
   .items-action-bar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
     margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0;
@@ -345,25 +344,61 @@
   }
   .checkout-header { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 22px; }
   .checkout-header h2 { font-size: 1.7rem; font-weight: 700; color: #1e2a3a; margin-right: auto; }
+
+  /* ★★★ 結帳 QR 卡片：加大間距與內距，避免誤刷 ★★★ */
   .checkout-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 36px;          /* 卡片之間的距離加大 */
+    padding: 8px 4px;
   }
   .checkout-qr-card {
-    background: #f7fafc; border: 1.5px solid #e2e8f0; border-radius: 18px;
-    padding: 18px 12px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 28px 20px 26px;   /* 卡片內距加大 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;                 /* 標籤、QR、文字之間距離加大 */
     text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
   }
   .checkout-qr-card .co-cat-tag {
-    font-size: 0.75rem; font-weight: 700; padding: 3px 12px; border-radius: 30px; color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 8px 26px;
+    border-radius: 40px;
+    color: #fff;
+    letter-spacing: 0.03em;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
   }
   .checkout-qr-card .co-qr-wrap {
-    width: 100%; max-width: 170px; aspect-ratio: 1/1; background: #fff; padding: 8px;
-    border-radius: 12px; display: flex; align-items: center; justify-content: center;
-    border: 1px solid #e2e8f0;
+    width: 100%;
+    max-width: 240px;       /* QR 放大，跟截圖一樣醒目 */
+    aspect-ratio: 1 / 1;
+    background: #fff;
+    padding: 14px;          /* QR 周圍留白加大 */
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
   }
   .checkout-qr-card .co-qr-wrap canvas,
-  .checkout-qr-card .co-qr-wrap img { width: 100%!important; height: 100%!important; display: block; }
-  .checkout-qr-card .co-label { font-weight: 700; font-size: 1rem; color: #1a202c; }
+  .checkout-qr-card .co-qr-wrap img {
+    width: 100%!important;
+    height: 100%!important;
+    display: block;
+  }
+  .checkout-qr-card .co-label {
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: #1a202c;
+    letter-spacing: 0.04em;
+    margin-top: 4px;
+  }
 
   .checkout-actions {
     display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
@@ -380,6 +415,17 @@
     .cart-bar .cart-actions { justify-content: center; }
     .items-action-bar { flex-direction: column; align-items: stretch; }
     .items-action-bar .action-bar-buttons { justify-content: center; }
+    /* 手機版：結帳卡片一欄，間距加大 */
+    .checkout-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .checkout-qr-card {
+      padding: 32px 18px 30px;
+    }
+    .checkout-qr-card .co-qr-wrap {
+      max-width: 280px;
+    }
   }
 </style>
 </head>
@@ -411,7 +457,6 @@
   <!-- 品項挑選頁面（購物車模式） -->
   <div id="cartItemsView" class="hidden">
     <div class="cart-detail-section">
-      <!-- 頁面內操作列：標題 + 返回首頁 + 結帳 -->
       <div class="items-action-bar">
         <h2 class="action-bar-title" id="cartDetailTitle"></h2>
         <div class="action-bar-buttons">
@@ -538,12 +583,12 @@
     const selectedCategoryIds = new Set();
 
     // 版面設定（PDF 用實際尺寸）
-    let qrWidthCm = 1.2;      // QR 實際列印寬度 (cm)
-    let perRow = 10;          // 每排幾個
-    let gapMm = 2;            // 間距 (mm)
-    let fontSizePt = 8;       // 字型大小 (pt)
+    let qrWidthCm = 1.2;
+    let perRow = 10;
+    let gapMm = 2;
+    let fontSizePt = 8;
 
-    // 購物車狀態：Map<catId, Set<itemValue>>
+    // 購物車狀態
     const cart = new Map();
 
     // ---------- DOM 元素 ----------
@@ -750,32 +795,21 @@
         cartItemsGrid.appendChild(tile);
       });
 
-      // 更新結帳按鈕狀態
       let total = 0;
       cart.forEach(set => total += set.size);
       if (checkoutBtnItems) checkoutBtnItems.disabled = total === 0;
     }
 
-    // 返回首頁
     cartBackToHomeBtn.addEventListener('click', goHome);
+    clearCartBtnHome.addEventListener('click', () => { clearCart(); });
 
-    // 清空購物車（首頁）
-    clearCartBtnHome.addEventListener('click', () => {
-      clearCart();
-    });
-
-    // 結帳（首頁按鈕）
     checkoutBtnHome.addEventListener('click', () => {
-      let total = 0;
-      cart.forEach(set => total += set.size);
+      let total = 0; cart.forEach(set => total += set.size);
       if (total === 0) return;
       showCheckoutView();
     });
-
-    // 結帳（品項頁按鈕）
     checkoutBtnItems.addEventListener('click', () => {
-      let total = 0;
-      cart.forEach(set => total += set.size);
+      let total = 0; cart.forEach(set => total += set.size);
       if (total === 0) return;
       showCheckoutView();
     });
@@ -812,8 +846,11 @@
 
           try {
             new QRCode(qrWrap, {
-              text: itemValue, width: 360, height: 360,
-              colorDark: '#000000', colorLight: '#ffffff',
+              text: itemValue,
+              width: 600,
+              height: 600,
+              colorDark: '#000000',
+              colorLight: '#ffffff',
               correctLevel: QRCode.CorrectLevel.M
             });
           } catch (e) {
@@ -915,7 +952,6 @@
       });
     }
 
-    // 設定滑桿
     cmInput.addEventListener('input', () => {
       let val = parseFloat(cmInput.value);
       if (isNaN(val) || val < 0.5) val = 0.5;
@@ -974,28 +1010,25 @@
       }
     }
 
-    // 公分 → PDF 點數 (pt) 換算：1 cm = 28.3465 pt
-    const CM_TO_PT = 72 / 2.54;   // 28.3464567
-    const MM_TO_PT = 72 / 25.4;   // 2.83464567
+    const CM_TO_PT = 72 / 2.54;
+    const MM_TO_PT = 72 / 25.4;
 
     function buildCategoryPDF(category) {
       return new Promise(async (resolve, reject) => {
         try {
           const { jsPDF } = window.jspdf;
           const pdf = new jsPDF({ unit: 'pt', format: 'a4', orientation: 'portrait' });
-          const pageW = pdf.internal.pageSize.getWidth();   // ~595.28 pt
-          const pageH = pdf.internal.pageSize.getHeight();  // ~841.89 pt
+          const pageW = pdf.internal.pageSize.getWidth();
+          const pageH = pdf.internal.pageSize.getHeight();
 
-          const margin = 28; // 頁面邊距 (pt)
-          const headerH = 36; // 標題區高度 (pt)
+          const margin = 28;
+          const headerH = 36;
 
-          // 將使用者的公分/毫米設定換算為 pt
-          const qrSizePt = qrWidthCm * CM_TO_PT;       // QR 實際列印尺寸 (pt)
-          const gapPt = gapMm * MM_TO_PT;              // 間距 (pt)
-          const labelGapPt = 2;                        // QR 與文字的間距 (pt)
-          const cellH = qrSizePt + labelGapPt + fontSizePt + 4; // 每格高度
+          const qrSizePt = qrWidthCm * CM_TO_PT;
+          const gapPt = gapMm * MM_TO_PT;
+          const labelGapPt = 2;
+          const cellH = qrSizePt + labelGapPt + fontSizePt + 4;
 
-          // 計算每排數量：不超過使用者設定，也不超過頁面可容納寬度
           const usableW = pageW - margin * 2;
           let actualPerRow = perRow;
           const maxPerRowByWidth = Math.floor((usableW + gapPt) / (qrSizePt + gapPt));
@@ -1007,10 +1040,8 @@
           let rowsFirstPage = Math.max(1, Math.floor((usableHFirstPage + gapPt) / (cellH + gapPt)));
           let rowsOtherPage = Math.max(1, Math.floor((usableHOtherPage + gapPt) / (cellH + gapPt)));
 
-          // 產生所有 QR dataURL（高解析度）
           const itemsData = [];
           for (const itemValue of category.items) {
-            // 用較高解析度產生 QR 圖片，確保縮小列印時仍清晰
             const dataUrl = await generateQRDataURL(itemValue, 600);
             itemsData.push({ itemValue, dataUrl });
           }
@@ -1018,8 +1049,6 @@
           let idx = 0, pageIndex = 0;
           while (idx < itemsData.length) {
             if (pageIndex > 0) pdf.addPage();
-
-            // 頁面標題
             pdf.setFontSize(14); pdf.setTextColor(30, 42, 58);
             if (pageIndex === 0) pdf.text(`${category.name} QR Code`, margin, margin + 14);
             else pdf.text(`${category.name} QR Code（續）`, margin, margin + 14);
@@ -1096,7 +1125,6 @@
     adminBackBtn.addEventListener('click', goHome);
     footerHomeBtn.addEventListener('click', goHome);
 
-    // ---------- 初始化 ----------
     function init() {
       renderCategories();
       renderCartBars();
