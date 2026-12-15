@@ -269,6 +269,61 @@
   .preview-card .preview-qr canvas, .preview-card .preview-qr img { width: 100%!important; height: 100%!important; display: block; }
   .preview-card .preview-label { font-size: 0.78rem; font-weight: 700; color: #1a202c; word-break: break-word; line-height: 1.2; }
 
+  /* 模擬 PDF 版面預覽（同步版面設定） */
+  .pdf-sim-preview {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 2px dashed #e2e8f0;
+  }
+  .pdf-sim-preview h3 {
+    font-size: 1.15rem; font-weight: 700; color: #2d3748; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pdf-sim-preview .sim-note {
+    font-size: 0.82rem; color: #718096; margin-bottom: 12px;
+  }
+  .sim-page {
+    background: #fff;
+    border: 2px solid #cbd5e0;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    margin: 0 auto 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .sim-page-label {
+    position: absolute; top: 6px; left: 10px;
+    font-size: 0.7rem; color: #a0aec0; font-weight: 600;
+    pointer-events: none;
+  }
+  .sim-grid {
+    display: grid;
+    align-content: start;
+  }
+  .sim-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+  .sim-cell .sim-qr {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #000;
+    border-radius: 2px;
+  }
+  .sim-cell .sim-label {
+    width: 100%;
+    text-align: center;
+    color: #1a202c;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+  }
+
   .downloading-overlay {
     position: fixed; inset: 0; background: rgba(30,42,58,0.55);
     display: flex; align-items: center; justify-content: center; z-index: 9999;
@@ -323,6 +378,7 @@
   .btn-clear-cart {
     background: #e2e8f0; color: #2d3748; border: none; border-radius: 50px;
     padding: 10px 22px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
   }
   .btn-clear-cart:hover { background: #cbd5e0; }
 
@@ -344,23 +400,23 @@
   }
   .checkout-header { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 22px; }
   .checkout-header h2 { font-size: 1.7rem; font-weight: 700; color: #1e2a3a; margin-right: auto; }
+  .checkout-header-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
 
-  /* ★★★ 結帳 QR 卡片：加大間距與內距，避免誤刷 ★★★ */
   .checkout-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 36px;          /* 卡片之間的距離加大 */
+    gap: 36px;
     padding: 8px 4px;
   }
   .checkout-qr-card {
     background: #f7fafc;
     border: 2px solid #e2e8f0;
     border-radius: 22px;
-    padding: 28px 20px 26px;   /* 卡片內距加大 */
+    padding: 28px 20px 26px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;                 /* 標籤、QR、文字之間距離加大 */
+    gap: 18px;
     text-align: center;
     box-shadow: 0 6px 18px rgba(0,0,0,0.05);
   }
@@ -375,10 +431,10 @@
   }
   .checkout-qr-card .co-qr-wrap {
     width: 100%;
-    max-width: 240px;       /* QR 放大，跟截圖一樣醒目 */
+    max-width: 240px;
     aspect-ratio: 1 / 1;
     background: #fff;
-    padding: 14px;          /* QR 周圍留白加大 */
+    padding: 14px;
     border-radius: 18px;
     display: flex;
     align-items: center;
@@ -415,7 +471,8 @@
     .cart-bar .cart-actions { justify-content: center; }
     .items-action-bar { flex-direction: column; align-items: stretch; }
     .items-action-bar .action-bar-buttons { justify-content: center; }
-    /* 手機版：結帳卡片一欄，間距加大 */
+    .checkout-header { flex-direction: column; align-items: stretch; }
+    .checkout-header-buttons { justify-content: center; }
     .checkout-grid {
       grid-template-columns: 1fr;
       gap: 48px;
@@ -439,7 +496,7 @@
       <button class="btn-entry btn-admin" id="adminEntryBtn" type="button">🛠️ 管理者輸出模式</button>
     </div>
 
-    <!-- 購物車列（首頁常駐） -->
+    <!-- 購物車列（首頁常駐，含清空與結帳） -->
     <div class="cart-bar" id="cartBarHome">
       <div class="cart-info">
         🛒 已選 <span class="cart-count-badge" id="cartCountBadgeHome">0</span> 項
@@ -454,13 +511,14 @@
     <div class="grid-6" id="categoryGrid"></div>
   </div>
 
-  <!-- 品項挑選頁面（購物車模式） -->
+  <!-- 品項挑選頁面 -->
   <div id="cartItemsView" class="hidden">
     <div class="cart-detail-section">
       <div class="items-action-bar">
         <h2 class="action-bar-title" id="cartDetailTitle"></h2>
         <div class="action-bar-buttons">
           <button class="back-to-home-btn" id="cartBackToHomeBtn" type="button">← 返回首頁</button>
+          <button class="btn-clear-cart" id="clearCartBtnItems" type="button">🗑️ 清空</button>
           <button class="btn-checkout" id="checkoutBtnItems" type="button" disabled>✅ 結帳</button>
         </div>
       </div>
@@ -473,7 +531,10 @@
     <div class="checkout-view">
       <div class="checkout-header">
         <h2>✅ 結帳完成 — 您的 QR Code</h2>
-        <button class="back-to-home-btn" id="checkoutBackBtn" type="button">← 返回首頁</button>
+        <div class="checkout-header-buttons">
+          <button class="back-to-home-btn" id="checkoutBackBtn" type="button">← 返回首頁</button>
+          <button class="btn-clear-cart" id="clearCartBtnCheckout" type="button">🗑️ 清空</button>
+        </div>
       </div>
       <div class="checkout-grid" id="checkoutGrid"></div>
       <div class="checkout-actions">
@@ -492,8 +553,8 @@
 
       <div class="admin-desc">
         勾選要輸出 PDF 的裝備類別，設定版面後按下「產生 PDF」。<br>
-        <strong>每個勾選的類別會產生一份獨立的 PDF 檔</strong>（例如勾選對講機與手電筒，會下載兩個 PDF）。<br>
-        <strong>提示：</strong>若要製作 1.2cm × 1.2cm 的 QR Code，請在「QR 實際列印寬度」輸入 <code>1.2</code>，系統會自動換算 PDF 尺寸。
+        <strong>所有勾選的類別會合併成一個 PDF 檔</strong>（例如勾選對講機與手電筒，會產生一個包含兩者的 PDF）。<br>
+        <strong>提示：</strong>若要製作 1.2cm × 1.2cm 的 QR Code，請在「QR 實際列印寬度」輸入 <code>1.2</code>，系統會自動換算 PDF 尺寸，下方預覽會同步顯示。
       </div>
 
       <div class="admin-select-all-row">
@@ -535,9 +596,11 @@
         </button>
       </div>
 
+      <!-- 同步版面預覽 -->
       <div class="admin-preview hidden" id="adminPreviewSection">
-        <h3>📋 QR Code 預覽（勾選的類別）</h3>
-        <div class="preview-grid" id="adminPreviewGrid"></div>
+        <h3>📋 PDF 版面即時預覽（依目前設定同步）</h3>
+        <div class="sim-note" id="simNote"></div>
+        <div id="pdfSimContainer"></div>
       </div>
     </div>
   </div>
@@ -562,7 +625,7 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
   (function() {
-    // ---------- 裝備資料（已修正錯字） ----------
+    // ---------- 裝備資料 ----------
     const CATEGORIES = [
       { id: 'walkie', name: '對講機', icon: '📻', colorClass: 'card-walkie', barClass: 'bar-walkie', tagColor: '#2b6e9e',
         items: ['KH-W1','KH-W2','KH-W3','KH-W4','KH-W5','KH-W6','KH-W7','KH-W8','KH-W9','KH-W10','KH-W11','KH-W12','KH-W13','KH-W14','KH-W15','KH-W16'] },
@@ -573,7 +636,7 @@
       { id: 'headset', name: '耳機', icon: '🎧', colorClass: 'card-headset', barClass: 'bar-headset', tagColor: '#3a9b7e',
         items: ['KH-H1','KH-H2','KH-H3','KH-H4','KH-H7','R111','KH-AW1','KH-AW2','KH-AW3','KH-AW4','KH-AW5','KH-AW6','KH-AW7','KH-AW8','KH-AW9','KH-AW10','KH-AW11'] },
       { id: 'aibus', name: 'AIBUS PIN', icon: '📌', colorClass: 'card-aibus', barClass: 'bar-aibus', tagColor: '#b03e4e',
-        items: ['KH-A1','KH-A2','KH-A3','KH-A4','KH-A5','KH-A6','KH-A7','KH-A8','KH-A9'] },
+        items: ['KH-A1','KH-A2','KH-A3','KH-A4','KH-A5','KH-A6','KH-A7','KH-A8','KH-A9','KH-A10','KH-A11','KH-A12'] },
       { id: 'boeing', name: 'BOEING PIN', icon: '🔩', colorClass: 'card-boeing', barClass: 'bar-boeing', tagColor: '#2c3e50',
         items: ['KH-B1','KH-B2','KH-B3','KH-B4','KH-B5','KH-B6'] }
     ];
@@ -582,16 +645,15 @@
     let currentCategory = null;
     const selectedCategoryIds = new Set();
 
-    // 版面設定（PDF 用實際尺寸）
+    // 版面設定
     let qrWidthCm = 1.2;
     let perRow = 10;
     let gapMm = 2;
     let fontSizePt = 8;
 
-    // 購物車狀態
     const cart = new Map();
 
-    // ---------- DOM 元素 ----------
+    // ---------- DOM ----------
     const homeView = document.getElementById('homeView');
     const adminView = document.getElementById('adminView');
     const cartItemsView = document.getElementById('cartItemsView');
@@ -603,13 +665,13 @@
     const adminEntryBtn = document.getElementById('adminEntryBtn');
     const adminBackBtn = document.getElementById('adminBackBtn');
 
-    // 管理者 DOM
     const adminCategoryGrid = document.getElementById('adminCategoryGrid');
     const selectAllCheckbox = document.getElementById('selectAllCheckbox');
     const selectedCountText = document.getElementById('selectedCountText');
     const downloadPdfBtn = document.getElementById('downloadPdfBtn');
     const adminPreviewSection = document.getElementById('adminPreviewSection');
-    const adminPreviewGrid = document.getElementById('adminPreviewGrid');
+    const pdfSimContainer = document.getElementById('pdfSimContainer');
+    const simNote = document.getElementById('simNote');
     const downloadingOverlay = document.getElementById('downloadingOverlay');
     const downloadingText = document.getElementById('downloadingText');
     const cmInput = document.getElementById('cmInput');
@@ -621,24 +683,23 @@
     const gapBadge = document.getElementById('gapBadge');
     const fontSizeBadge = document.getElementById('fontSizeBadge');
 
-    // 購物車 DOM（首頁）
     const cartCountBadgeHome = document.getElementById('cartCountBadgeHome');
     const cartChipsHome = document.getElementById('cartChipsHome');
     const clearCartBtnHome = document.getElementById('clearCartBtnHome');
     const checkoutBtnHome = document.getElementById('checkoutBtnHome');
 
-    // 購物車 DOM（品項頁）
     const cartDetailTitle = document.getElementById('cartDetailTitle');
     const cartItemsGrid = document.getElementById('cartItemsGrid');
     const cartBackToHomeBtn = document.getElementById('cartBackToHomeBtn');
+    const clearCartBtnItems = document.getElementById('clearCartBtnItems');
     const checkoutBtnItems = document.getElementById('checkoutBtnItems');
 
-    // 結帳
     const checkoutGrid = document.getElementById('checkoutGrid');
     const checkoutBackBtn = document.getElementById('checkoutBackBtn');
+    const clearCartBtnCheckout = document.getElementById('clearCartBtnCheckout');
     const checkoutClearAndHomeBtn = document.getElementById('checkoutClearAndHomeBtn');
 
-    // ---------- 輔助函式 ----------
+    // ---------- 輔助 ----------
     function showPage(page) {
       homeView.classList.add('hidden');
       adminView.classList.add('hidden');
@@ -691,7 +752,6 @@
       let total = 0;
       cart.forEach(set => total += set.size);
 
-      // 首頁購物車列
       cartCountBadgeHome.textContent = total;
       checkoutBtnHome.disabled = total === 0;
       cartChipsHome.innerHTML = '';
@@ -705,13 +765,11 @@
           const cat = CATEGORIES.find(c => c.id === catId);
           if (!cat) return;
           set.forEach(itemValue => {
-            const chip = createChip(cat, itemValue);
-            cartChipsHome.appendChild(chip);
+            cartChipsHome.appendChild(createChip(cat, itemValue));
           });
         });
       }
 
-      // 品項頁的結帳按鈕狀態
       if (checkoutBtnItems) checkoutBtnItems.disabled = total === 0;
     }
 
@@ -742,9 +800,7 @@
       cart.get(catId).delete(itemValue);
       if (cart.get(catId).size === 0) cart.delete(catId);
       renderCartBars();
-      if (currentCategory && currentCategory.id === catId) {
-        renderCartItems(currentCategory);
-      }
+      if (currentCategory && currentCategory.id === catId) renderCartItems(currentCategory);
       if (!homeView.classList.contains('hidden')) renderCategories();
     }
 
@@ -753,9 +809,11 @@
       renderCartBars();
       if (currentCategory) renderCartItems(currentCategory);
       if (!homeView.classList.contains('hidden')) renderCategories();
+      if (!checkoutView.classList.contains('hidden')) {
+        checkoutGrid.innerHTML = '<div class="err" style="grid-column:1/-1;">購物車已清空，請重新選擇裝備。</div>';
+      }
     }
 
-    // 進入某分類的品項挑選
     function openCartCategory(category) {
       currentCategory = category;
       renderCartItems(category);
@@ -802,6 +860,8 @@
 
     cartBackToHomeBtn.addEventListener('click', goHome);
     clearCartBtnHome.addEventListener('click', () => { clearCart(); });
+    clearCartBtnItems.addEventListener('click', () => { clearCart(); });
+    clearCartBtnCheckout.addEventListener('click', () => { clearCart(); });
 
     checkoutBtnHome.addEventListener('click', () => {
       let total = 0; cart.forEach(set => total += set.size);
@@ -815,10 +875,7 @@
     });
 
     function showCheckoutView() {
-      if (!window.QRCode) {
-        alert('QR Code 函式庫尚未載入完成，請稍後再試。');
-        return;
-      }
+      if (!window.QRCode) { alert('QR Code 函式庫尚未載入完成，請稍後再試。'); return; }
       checkoutGrid.innerHTML = '';
       CATEGORIES.forEach(cat => {
         if (!cart.has(cat.id)) return;
@@ -846,11 +903,8 @@
 
           try {
             new QRCode(qrWrap, {
-              text: itemValue,
-              width: 600,
-              height: 600,
-              colorDark: '#000000',
-              colorLight: '#ffffff',
+              text: itemValue, width: 600, height: 600,
+              colorDark: '#000000', colorLight: '#ffffff',
               correctLevel: QRCode.CorrectLevel.M
             });
           } catch (e) {
@@ -895,7 +949,7 @@
         adminCategoryGrid.appendChild(card);
       });
       updateSelectionUI();
-      updatePreview();
+      updateSimPreview();
     }
 
     function toggleCategorySelection(catId) {
@@ -914,62 +968,160 @@
       downloadPdfBtn.disabled = count === 0;
     }
 
-    function updatePreview() {
+    // ★ 同步模擬 PDF 版面預覽
+    function updateSimPreview() {
       if (selectedCategoryIds.size === 0) {
         adminPreviewSection.classList.add('hidden');
-        adminPreviewGrid.innerHTML = '';
+        pdfSimContainer.innerHTML = '';
         return;
       }
       adminPreviewSection.classList.remove('hidden');
-      adminPreviewGrid.innerHTML = '';
-      CATEGORIES.forEach(cat => {
-        if (!selectedCategoryIds.has(cat.id)) return;
-        cat.items.forEach(itemValue => {
-          const card = document.createElement('div');
-          card.className = 'preview-card';
-          const qrWrap = document.createElement('div');
-          qrWrap.className = 'preview-qr';
-          card.appendChild(qrWrap);
-          if (window.QRCode) {
-            try {
-              new QRCode(qrWrap, {
-                text: itemValue, width: 160, height: 160,
-                colorDark: '#000000', colorLight: '#ffffff',
-                correctLevel: QRCode.CorrectLevel.M
-              });
-            } catch (e) {
-              qrWrap.innerHTML = '<div style="font-size:0.6rem;color:#b00;">ERR</div>';
-            }
-          } else {
-            qrWrap.innerHTML = '<div style="font-size:0.6rem;color:#718096;">載入中</div>';
-          }
-          const label = document.createElement('div');
-          label.className = 'preview-label';
-          label.textContent = itemValue;
-          card.appendChild(label);
-          adminPreviewGrid.appendChild(card);
-        });
+
+      // 收集要顯示的項目（依分類順序）
+      const selectedCategories = CATEGORIES.filter(c => selectedCategoryIds.has(c.id));
+      let totalItems = 0;
+      selectedCategories.forEach(c => totalItems += c.items.length);
+
+      // A4 比例：595.28 x 841.89 pt → 模擬預覽用寬度 500px 左右，高度按比例
+      const A4_W = 595.28, A4_H = 841.89;
+      const simW = Math.min(560, window.innerWidth - 80); // 預覽寬度
+      const scale = simW / A4_W; // pt → px
+      const simH = A4_H * scale;
+
+      const marginPt = 28;
+      const headerHPt = 36;
+      const qrSizePt = qrWidthCm * (72 / 2.54);
+      const gapPt = gapMm * (72 / 25.4);
+      const labelGapPt = 2;
+      const cellHPt = qrSizePt + labelGapPt + fontSizePt + 4;
+
+      const usableW = A4_W - marginPt * 2;
+      let actualPerRow = perRow;
+      const maxPerRowByWidth = Math.floor((usableW + gapPt) / (qrSizePt + gapPt));
+      if (actualPerRow > maxPerRowByWidth) actualPerRow = maxPerRowByWidth;
+      if (actualPerRow < 1) actualPerRow = 1;
+
+      // 每排最多幾個、每頁最多幾列
+      const usableHFirstPage = A4_H - marginPt * 2 - headerHPt;
+      const usableHOtherPage = A4_H - marginPt * 2 - 20;
+      const rowsFirstPage = Math.max(1, Math.floor((usableHFirstPage + gapPt) / (cellHPt + gapPt)));
+      const rowsOtherPage = Math.max(1, Math.floor((usableHOtherPage + gapPt) / (cellHPt + gapPt)));
+      const itemsPerFirstPage = actualPerRow * rowsFirstPage;
+      const itemsPerOtherPage = actualPerRow * rowsOtherPage;
+
+      // 計算總頁數（模擬）
+      let remain = totalItems;
+      let pageCount = 0;
+      if (remain > 0) {
+        pageCount++;
+        remain -= itemsPerFirstPage;
+        while (remain > 0) {
+          pageCount++;
+          remain -= itemsPerOtherPage;
+        }
+      }
+
+      // 說明文字
+      simNote.innerHTML = `
+        目前設定：QR <strong>${qrWidthCm.toFixed(1)} cm</strong>、每排 <strong>${actualPerRow} 個</strong>（設定 ${perRow}）、間距 <strong>${gapMm.toFixed(1)} mm</strong>、字型 <strong>${fontSizePt} pt</strong>。<br>
+        預估共 <strong>${totalItems} 個 QR</strong>，約 <strong>${pageCount} 頁 A4</strong>（每頁第一頁 ${itemsPerFirstPage} 格、其餘每頁 ${itemsPerOtherPage} 格）。
+      `;
+
+      pdfSimContainer.innerHTML = '';
+
+      // 只有前 2 頁做視覺模擬（避免太多 DOM）
+      const previewPages = Math.min(pageCount, 2);
+      const allItems = [];
+      selectedCategories.forEach(cat => {
+        cat.items.forEach(v => allItems.push({ cat, value: v }));
       });
+
+      let itemIdx = 0;
+      for (let p = 0; p < previewPages; p++) {
+        const pageDiv = document.createElement('div');
+        pageDiv.className = 'sim-page';
+        pageDiv.style.width = simW + 'px';
+        pageDiv.style.height = simH + 'px';
+
+        const pageLabel = document.createElement('div');
+        pageLabel.className = 'sim-page-label';
+        pageLabel.textContent = `第 ${p + 1} 頁 / 共 ${pageCount} 頁（模擬預覽）`;
+        pageDiv.appendChild(pageLabel);
+
+        const grid = document.createElement('div');
+        grid.className = 'sim-grid';
+        grid.style.position = 'absolute';
+        grid.style.left = (marginPt * scale) + 'px';
+        grid.style.top = ((marginPt + headerHPt) * scale) + 'px';
+        grid.style.width = (usableW * scale) + 'px';
+        grid.style.gridTemplateColumns = `repeat(${actualPerRow}, ${(qrSizePt * scale)}px)`;
+        grid.style.columnGap = (gapPt * scale) + 'px';
+        grid.style.rowGap = (gapPt * scale) + 'px';
+
+        const rowsThisPage = p === 0 ? rowsFirstPage : rowsOtherPage;
+        const maxCells = rowsThisPage * actualPerRow;
+
+        let placed = 0;
+        while (itemIdx < allItems.length && placed < maxCells) {
+          const it = allItems[itemIdx];
+          const cell = document.createElement('div');
+          cell.className = 'sim-cell';
+          cell.style.width = (qrSizePt * scale) + 'px';
+          cell.style.height = (cellHPt * scale) + 'px';
+
+          const qr = document.createElement('div');
+          qr.className = 'sim-qr';
+          qr.style.width = (qrSizePt * scale) + 'px';
+          qr.style.height = (qrSizePt * scale) + 'px';
+          cell.appendChild(qr);
+
+          const lbl = document.createElement('div');
+          lbl.className = 'sim-label';
+          lbl.style.fontSize = Math.max(6, fontSizePt * scale) + 'px';
+          lbl.style.marginTop = (labelGapPt * scale) + 'px';
+          lbl.textContent = it.value;
+          cell.appendChild(lbl);
+
+          grid.appendChild(cell);
+          itemIdx++;
+          placed++;
+        }
+
+        pageDiv.appendChild(grid);
+        pdfSimContainer.appendChild(pageDiv);
+      }
+
+      if (pageCount > previewPages) {
+        const more = document.createElement('div');
+        more.style.cssText = 'text-align:center;color:#718096;font-size:0.85rem;margin-bottom:20px;';
+        more.textContent = `… 其餘 ${pageCount - previewPages} 頁未在此預覽中顯示，實際 PDF 會完整輸出。`;
+        pdfSimContainer.appendChild(more);
+      }
     }
 
+    // 設定滑桿（同步更新模擬預覽）
     cmInput.addEventListener('input', () => {
       let val = parseFloat(cmInput.value);
       if (isNaN(val) || val < 0.5) val = 0.5;
       if (val > 10) val = 10;
       qrWidthCm = val;
       cmBadge.textContent = val.toFixed(1) + ' cm';
+      updateSimPreview();
     });
     perRowRange.addEventListener('input', () => {
       perRow = parseInt(perRowRange.value, 10);
       perRowBadge.textContent = perRow + ' 個';
+      updateSimPreview();
     });
     gapRange.addEventListener('input', () => {
       gapMm = parseFloat(gapRange.value);
       gapBadge.textContent = gapMm + ' mm';
+      updateSimPreview();
     });
     fontSizeRange.addEventListener('input', () => {
       fontSizePt = parseInt(fontSizeRange.value, 10);
       fontSizeBadge.textContent = fontSizePt + ' pt';
+      updateSimPreview();
     });
 
     selectAllCheckbox.addEventListener('change', (e) => {
@@ -981,27 +1133,28 @@
     downloadPdfBtn.addEventListener('click', () => {
       if (selectedCategoryIds.size === 0) return;
       const categoriesToDownload = CATEGORIES.filter(c => selectedCategoryIds.has(c.id));
-      downloadPDFs(categoriesToDownload);
+      downloadMergedPDF(categoriesToDownload);
     });
 
-    async function downloadPDFs(categories) {
+    // ★ 合併成單一 PDF
+    async function downloadMergedPDF(categories) {
       if (!window.QRCode) { alert('QR Code 函式庫尚未載入完成，請稍後再試。'); return; }
       if (!window.jspdf || !window.jspdf.jsPDF) { alert('PDF 函式庫尚未載入完成，請確認網路連線後重新整理。'); return; }
 
-      downloadingText.textContent = `正在產生 ${categories.length} 份 PDF…`;
+      let totalItems = 0;
+      categories.forEach(c => totalItems += c.items.length);
+      downloadingText.textContent = `正在產生合併 PDF（共 ${categories.length} 類 / ${totalItems} 個 QR）…`;
       downloadingOverlay.classList.remove('hidden');
       await new Promise(r => setTimeout(r, 80));
 
       try {
-        for (let i = 0; i < categories.length; i++) {
-          const cat = categories[i];
-          downloadingText.textContent = `正在產生「${cat.name}」PDF (${i+1}/${categories.length})…`;
-          await new Promise(r => setTimeout(r, 50));
-          const pdfBlob = await buildCategoryPDF(cat);
-          triggerDownload(pdfBlob, `裝備QR_${cat.name}_${getDateStr()}.pdf`);
-          await new Promise(r => setTimeout(r, 350));
-        }
-        downloadingText.textContent = '全部 PDF 已產生完成！';
+        const pdfBlob = await buildMergedPDF(categories);
+        const zipName = categories.length === CATEGORIES.length
+          ? `裝備QR_全部裝備_${getDateStr()}.pdf`
+          : `裝備QR_合併輸出_${getDateStr()}.pdf`;
+        triggerDownload(pdfBlob, zipName);
+
+        downloadingText.textContent = 'PDF 已產生完成！';
         setTimeout(() => downloadingOverlay.classList.add('hidden'), 700);
       } catch (err) {
         console.error('PDF 產生失敗', err);
@@ -1013,7 +1166,8 @@
     const CM_TO_PT = 72 / 2.54;
     const MM_TO_PT = 72 / 25.4;
 
-    function buildCategoryPDF(category) {
+    // 建立合併 PDF：所有勾選分類的 QR 依序放入同一份 PDF，每個分類開始新的一頁
+    function buildMergedPDF(categories) {
       return new Promise(async (resolve, reject) => {
         try {
           const { jsPDF } = window.jspdf;
@@ -1037,45 +1191,59 @@
 
           const usableHFirstPage = pageH - margin * 2 - headerH;
           const usableHOtherPage = pageH - margin * 2 - 20;
-          let rowsFirstPage = Math.max(1, Math.floor((usableHFirstPage + gapPt) / (cellH + gapPt)));
-          let rowsOtherPage = Math.max(1, Math.floor((usableHOtherPage + gapPt) / (cellH + gapPt)));
+          const rowsFirstPage = Math.max(1, Math.floor((usableHFirstPage + gapPt) / (cellH + gapPt)));
+          const rowsOtherPage = Math.max(1, Math.floor((usableHOtherPage + gapPt) / (cellH + gapPt)));
 
-          const itemsData = [];
-          for (const itemValue of category.items) {
-            const dataUrl = await generateQRDataURL(itemValue, 600);
-            itemsData.push({ itemValue, dataUrl });
-          }
+          let isFirstPage = true;
 
-          let idx = 0, pageIndex = 0;
-          while (idx < itemsData.length) {
-            if (pageIndex > 0) pdf.addPage();
-            pdf.setFontSize(14); pdf.setTextColor(30, 42, 58);
-            if (pageIndex === 0) pdf.text(`${category.name} QR Code`, margin, margin + 14);
-            else pdf.text(`${category.name} QR Code（續）`, margin, margin + 14);
-            pdf.setFontSize(8); pdf.setTextColor(120, 120, 120);
-            pdf.text(`共 ${itemsData.length} 項  |  第 ${pageIndex + 1} 頁`, pageW - margin - 90, margin + 14);
-            pdf.setDrawColor(200, 200, 200); pdf.setLineWidth(0.5);
-            pdf.line(margin, margin + headerH - 8, pageW - margin, margin + headerH - 8);
-
-            const rowsThisPage = pageIndex === 0 ? rowsFirstPage : rowsOtherPage;
-            const startY = margin + headerH;
-            let row = 0, col = 0;
-            while (idx < itemsData.length && row < rowsThisPage) {
-              const { itemValue, dataUrl } = itemsData[idx];
-              const x = margin + col * (qrSizePt + gapPt);
-              const y = startY + row * (cellH + gapPt);
-              if (dataUrl) {
-                try { pdf.addImage(dataUrl, 'PNG', x, y, qrSizePt, qrSizePt); }
-                catch (e) { pdf.setDrawColor(200, 200, 200); pdf.rect(x, y, qrSizePt, qrSizePt); }
-              }
-              pdf.setFontSize(fontSizePt); pdf.setTextColor(26, 32, 44);
-              const textY = y + qrSizePt + labelGapPt + fontSizePt;
-              pdf.text(itemValue, x + qrSizePt / 2, textY, { align: 'center' });
-              idx++; col++;
-              if (col >= actualPerRow) { col = 0; row++; }
+          for (const category of categories) {
+            // 產生此分類所有 QR dataURL
+            const itemsData = [];
+            for (const itemValue of category.items) {
+              const dataUrl = await generateQRDataURL(itemValue, 600);
+              itemsData.push({ itemValue, dataUrl });
             }
-            pageIndex++;
+
+            let idx = 0;
+            let pageIndexInCat = 0;
+
+            while (idx < itemsData.length) {
+              if (!isFirstPage) pdf.addPage();
+              isFirstPage = false;
+
+              // 頁面標題
+              pdf.setFontSize(14); pdf.setTextColor(30, 42, 58);
+              if (pageIndexInCat === 0) pdf.text(`${category.name} QR Code`, margin, margin + 14);
+              else pdf.text(`${category.name} QR Code（續）`, margin, margin + 14);
+              pdf.setFontSize(8); pdf.setTextColor(120, 120, 120);
+              pdf.text(`共 ${itemsData.length} 項  |  第 ${pageIndexInCat + 1} 頁`, pageW - margin - 90, margin + 14);
+              pdf.setDrawColor(200, 200, 200); pdf.setLineWidth(0.5);
+              pdf.line(margin, margin + headerH - 8, pageW - margin, margin + headerH - 8);
+
+              const rowsThisPage = pageIndexInCat === 0 ? rowsFirstPage : rowsOtherPage;
+              const startY = margin + headerH;
+              let row = 0, col = 0;
+
+              while (idx < itemsData.length && row < rowsThisPage) {
+                const { itemValue, dataUrl } = itemsData[idx];
+                const x = margin + col * (qrSizePt + gapPt);
+                const y = startY + row * (cellH + gapPt);
+
+                if (dataUrl) {
+                  try { pdf.addImage(dataUrl, 'PNG', x, y, qrSizePt, qrSizePt); }
+                  catch (e) { pdf.setDrawColor(200, 200, 200); pdf.rect(x, y, qrSizePt, qrSizePt); }
+                }
+                pdf.setFontSize(fontSizePt); pdf.setTextColor(26, 32, 44);
+                const textY = y + qrSizePt + labelGapPt + fontSizePt;
+                pdf.text(itemValue, x + qrSizePt / 2, textY, { align: 'center' });
+
+                idx++; col++;
+                if (col >= actualPerRow) { col = 0; row++; }
+              }
+              pageIndexInCat++;
+            }
           }
+
           resolve(pdf.output('blob'));
         } catch (err) { reject(err); }
       });
@@ -1118,12 +1286,18 @@
     adminEntryBtn.addEventListener('click', () => {
       selectedCategoryIds.clear();
       renderAdminCategories();
+      updateSimPreview();
       showPage('admin');
       footerHomeBtnContainer.classList.remove('hidden');
     });
 
     adminBackBtn.addEventListener('click', goHome);
     footerHomeBtn.addEventListener('click', goHome);
+
+    // 視窗大小改變時重新計算模擬預覽
+    window.addEventListener('resize', () => {
+      if (!adminView.classList.contains('hidden')) updateSimPreview();
+    });
 
     function init() {
       renderCategories();
