@@ -41,8 +41,6 @@
   .btn-entry:active { transform: scale(0.97); }
   .btn-admin { background: #4a5568; box-shadow: 0 6px 14px rgba(74,85,104,0.25); }
   .btn-admin:hover { background: #2d3748; box-shadow: 0 8px 18px rgba(74,85,104,0.35); }
-  .btn-cart { background: #e67e22; box-shadow: 0 6px 14px rgba(230,126,34,0.3); }
-  .btn-cart:hover { background: #cf6d12; box-shadow: 0 8px 18px rgba(230,126,34,0.4); }
 
   .grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 32px; }
   @media (max-width: 700px) { .grid-6 { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
@@ -59,7 +57,6 @@
   .category-card:hover { transform: scale(1.02); box-shadow: 0 12px 22px rgba(0,0,0,0.18); }
   .category-card:active { transform: scale(0.98); }
 
-  /* 分類卡片上的已選數量徽章（購物車模式） */
   .category-card .cat-badge {
     position: absolute; top: 10px; right: 10px;
     background: #fff; color: #e67e22; border-radius: 50px;
@@ -111,14 +108,12 @@
     background: #edf2f7; border-color: #a0aec0; transform: translateY(-2px);
     box-shadow: 0 6px 12px rgba(0,0,0,0.06);
   }
-  .item-tile.active { border-color: #2b6e9e; background: #ebf4ff; box-shadow: 0 0 0 3px rgba(43,110,158,0.15); }
   .item-tile .item-name { font-size: 0.95rem; font-weight: 700; }
   .item-tile .item-qr-indicator {
     font-size: 0.7rem; color: #4a5568; background: #e2e8f0; padding: 2px 8px;
     border-radius: 30px; font-weight: 500; letter-spacing: 0.02em;
   }
 
-  /* 購物車模式：品項被選取時的樣式 */
   .item-tile.in-cart {
     border-color: #e67e22; background: #fff5e6;
     box-shadow: 0 0 0 3px rgba(230,126,34,0.18);
@@ -131,25 +126,6 @@
     box-shadow: 0 2px 6px rgba(230,126,34,0.4);
   }
   .item-tile.in-cart .cart-badge { display: flex; }
-
-  .qr-panel {
-    display: flex; flex-direction: column; align-items: center; background: #fff;
-    border-radius: 24px; padding: 28px 24px 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-    border: 1px solid #e2e8f0; margin-bottom: 24px; scroll-margin-top: 20px;
-  }
-  .qr-panel .qr-title {
-    font-size: 1.2rem; font-weight: 700; color: #2d3748; margin-bottom: 18px;
-    background: #f1f5f9; padding: 6px 26px; border-radius: 40px; letter-spacing: 0.03em; text-align: center;
-  }
-
-  .qr-canvas-wrapper {
-    width: 100%; max-width: 260px; aspect-ratio: 1 / 1; background: #fff; padding: 12px;
-    border-radius: 16px; border: 1px solid #e2e8f0; display: flex; align-items: center;
-    justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-  }
-  .qr-canvas-wrapper canvas, .qr-canvas-wrapper img { width: 100%!important; height: 100%!important; display: block; border-radius: 8px; }
-
-  .qr-placeholder { color: #a0aec0; font-size: 0.95rem; text-align: center; padding: 20px; }
 
   .footer-home-btn {
     display: flex; justify-content: center; margin-top: 8px; margin-bottom: 20px;
@@ -177,17 +153,14 @@
     background: #fff; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
     padding: 28px 26px; border: 1px solid #e2e8f0; margin-bottom: 24px;
   }
-
   .admin-header {
     display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 22px;
   }
   .admin-header h2 { font-size: 1.7rem; font-weight: 700; color: #1e2a3a; margin-right: auto; }
-
   .admin-desc {
     font-size: 0.95rem; color: #4a5568; margin-bottom: 22px; line-height: 1.7;
     background: #f7fafc; border-radius: 12px; padding: 14px 18px; border-left: 5px solid #4a5568;
   }
-
   .admin-select-all-row {
     display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
     padding: 10px 14px; background: #edf2f7; border-radius: 12px; flex-wrap: wrap;
@@ -199,7 +172,6 @@
     display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 16px; margin-bottom: 26px;
   }
-
   .admin-cat-card {
     border-radius: 18px; padding: 18px 16px; display: flex; align-items: center; gap: 14px;
     border: 2px solid #e2e8f0; background: #fff; cursor: pointer; transition: all 0.15s ease;
@@ -309,7 +281,7 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   .downloading-box p { font-weight: 600; color: #2d3748; font-size: 1rem; }
 
-  /* ====== 快速模式（購物車）樣式 ====== */
+  /* ====== 購物車列 / 結帳樣式 ====== */
   .cart-bar {
     position: sticky; top: 0; z-index: 500;
     background: #fff; border: 1px solid #e2e8f0; border-radius: 20px;
@@ -349,30 +321,11 @@
   }
   .btn-clear-cart:hover { background: #cbd5e0; }
 
-  .cart-category-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 26px;
-  }
-  @media (max-width: 700px) { .cart-category-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 480px) { .cart-category-grid { grid-template-columns: 1fr; } }
-
-  .cart-cat-card {
-    border-radius: 20px; padding: 20px 16px; display: flex; align-items: center; gap: 14px;
-    border: 2px solid #e2e8f0; background: #fff; cursor: pointer;
-    transition: all 0.15s ease; box-shadow: 0 3px 8px rgba(0,0,0,0.04);
-  }
-  .cart-cat-card:hover { border-color: #e67e22; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
-  .cart-cat-card .cat-color-bar { width: 12px; height: 52px; border-radius: 8px; flex-shrink: 0; }
-  .cart-cat-card .cat-icon-big { font-size: 2rem; }
-  .cart-cat-card .cat-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-  .cart-cat-card .cat-name { font-weight: 700; font-size: 1.15rem; color: #1e2a3a; }
-  .cart-cat-card .cat-picked { font-size: 0.82rem; color: #e67e22; font-weight: 700; }
-
   .cart-detail-section {
     background: #fff; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
     padding: 26px 22px; margin-bottom: 24px; border: 1px solid #e2e8f0;
   }
 
-  /* 結帳 QR 區 */
   .checkout-view {
     background: #fff; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
     padding: 28px 26px; border: 1px solid #e2e8f0; margin-bottom: 24px;
@@ -422,32 +375,10 @@
   <div id="homeView">
     <h1 class="main-title">裝備借用QR CODE 生成系統</h1>
     <div class="home-entries">
-      <button class="btn-entry btn-cart" id="cartEntryBtn" type="button">🛒 快速模式（購物車）</button>
       <button class="btn-entry btn-admin" id="adminEntryBtn" type="button">🛠️ 管理者輸出模式</button>
     </div>
-    <div class="grid-6" id="categoryGrid"></div>
-  </div>
 
-  <!-- 品項列表頁面（一般模式） -->
-  <div id="detailView" class="hidden">
-    <div class="items-section">
-      <div class="section-header">
-        <h2 id="detailTitle"></h2>
-        <button class="back-to-home-btn" id="backToHomeBtn" type="button">← 返回首頁</button>
-      </div>
-      <div id="itemsGrid" class="items-grid"></div>
-    </div>
-    <div id="qrPanel" class="qr-panel hidden">
-      <div class="qr-title" id="qrTitle"></div>
-      <div class="qr-canvas-wrapper" id="qrCanvasWrapper">
-        <div class="qr-placeholder">點擊上方編號以生成 QR Code</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 快速模式（購物車） -->
-  <div id="cartView" class="hidden">
-    <!-- 購物車列 -->
+    <!-- 購物車列（首頁常駐） -->
     <div class="cart-bar" id="cartBar">
       <div class="cart-info">
         🛒 已選 <span class="cart-count-badge" id="cartCountBadge">0</span> 項
@@ -459,34 +390,30 @@
       </div>
     </div>
 
-    <!-- 快速模式主畫面：分類卡片 -->
-    <div id="cartCategoryView">
-      <h2 style="font-size:1.5rem;font-weight:700;color:#1e2a3a;margin-bottom:16px;">請選擇裝備類別，進入挑選號碼</h2>
-      <div class="cart-category-grid" id="cartCategoryGrid"></div>
-    </div>
+    <div class="grid-6" id="categoryGrid"></div>
+  </div>
 
-    <!-- 快速模式：品項挑選 -->
-    <div id="cartItemsView" class="hidden">
-      <div class="cart-detail-section">
-        <div class="section-header">
-          <h2 id="cartDetailTitle"></h2>
-          <button class="back-to-home-btn" id="cartBackToCategoriesBtn" type="button">← 返回類別</button>
-        </div>
-        <div class="items-grid" id="cartItemsGrid"></div>
+  <!-- 品項挑選頁面（購物車模式） -->
+  <div id="cartItemsView" class="hidden">
+    <div class="cart-detail-section">
+      <div class="section-header">
+        <h2 id="cartDetailTitle"></h2>
+        <button class="back-to-home-btn" id="cartBackToHomeBtn" type="button">← 返回首頁</button>
       </div>
+      <div class="items-grid" id="cartItemsGrid"></div>
     </div>
+  </div>
 
-    <!-- 結帳畫面 -->
-    <div id="checkoutView" class="hidden">
-      <div class="checkout-view">
-        <div class="checkout-header">
-          <h2>✅ 結帳完成 — 您的 QR Code</h2>
-          <button class="back-to-home-btn" id="checkoutBackBtn" type="button">← 返回快速模式</button>
-        </div>
-        <div class="checkout-grid" id="checkoutGrid"></div>
-        <div class="checkout-actions">
-          <button class="btn-secondary" id="checkoutBackToHomeBtn" type="button">🏠 回到首頁</button>
-        </div>
+  <!-- 結帳畫面 -->
+  <div id="checkoutView" class="hidden">
+    <div class="checkout-view">
+      <div class="checkout-header">
+        <h2>✅ 結帳完成 — 您的 QR Code</h2>
+        <button class="back-to-home-btn" id="checkoutBackBtn" type="button">← 返回首頁</button>
+      </div>
+      <div class="checkout-grid" id="checkoutGrid"></div>
+      <div class="checkout-actions">
+        <button class="btn-secondary" id="checkoutClearAndHomeBtn" type="button">🏠 完成並回到首頁</button>
       </div>
     </div>
   </div>
@@ -587,9 +514,7 @@
     ];
 
     // ---------- 狀態 ----------
-    let currentCategory = null;
-    let currentItemValue = null;
-    let qrInstance = null;
+    let currentCategory = null;      // 目前正在挑選的分類
     const selectedCategoryIds = new Set();
 
     // 版面設定
@@ -597,27 +522,16 @@
 
     // 購物車狀態：Map<catId, Set<itemValue>>
     const cart = new Map();
-    let cartCurrentCategory = null;
-
-    // 是否處於購物車模式（決定一般模式的行為）
-    let cartModeActive = false;
 
     // ---------- DOM 元素 ----------
     const homeView = document.getElementById('homeView');
-    const detailView = document.getElementById('detailView');
     const adminView = document.getElementById('adminView');
-    const cartView = document.getElementById('cartView');
+    const cartItemsView = document.getElementById('cartItemsView');
+    const checkoutView = document.getElementById('checkoutView');
     const categoryGrid = document.getElementById('categoryGrid');
-    const detailTitle = document.getElementById('detailTitle');
-    const itemsGrid = document.getElementById('itemsGrid');
-    const qrPanel = document.getElementById('qrPanel');
-    const qrTitle = document.getElementById('qrTitle');
-    const qrCanvasWrapper = document.getElementById('qrCanvasWrapper');
-    const backToHomeBtn = document.getElementById('backToHomeBtn');
     const footerHomeBtn = document.getElementById('footerHomeBtn');
     const footerHomeBtnContainer = document.getElementById('footerHomeBtnContainer');
 
-    const cartEntryBtn = document.getElementById('cartEntryBtn');
     const adminEntryBtn = document.getElementById('adminEntryBtn');
     const adminBackBtn = document.getElementById('adminBackBtn');
 
@@ -644,67 +558,44 @@
     const cartChips = document.getElementById('cartChips');
     const clearCartBtn = document.getElementById('clearCartBtn');
     const checkoutBtn = document.getElementById('checkoutBtn');
-    const cartCategoryView = document.getElementById('cartCategoryView');
-    const cartCategoryGrid = document.getElementById('cartCategoryGrid');
-    const cartItemsView = document.getElementById('cartItemsView');
     const cartDetailTitle = document.getElementById('cartDetailTitle');
     const cartItemsGrid = document.getElementById('cartItemsGrid');
-    const cartBackToCategoriesBtn = document.getElementById('cartBackToCategoriesBtn');
-    const checkoutView = document.getElementById('checkoutView');
+    const cartBackToHomeBtn = document.getElementById('cartBackToHomeBtn');
     const checkoutGrid = document.getElementById('checkoutGrid');
     const checkoutBackBtn = document.getElementById('checkoutBackBtn');
-    const checkoutBackToHomeBtn = document.getElementById('checkoutBackToHomeBtn');
+    const checkoutClearAndHomeBtn = document.getElementById('checkoutClearAndHomeBtn');
 
     // ---------- 輔助函式 ----------
-    function clearQR() {
-      qrCanvasWrapper.innerHTML = '<div class="qr-placeholder">點擊上方編號以生成 QR Code</div>';
-      if (qrInstance) { qrInstance.clear(); qrInstance = null; }
-      currentItemValue = null;
-      qrPanel.classList.add('hidden');
-    }
-
     function showPage(page) {
       homeView.classList.add('hidden');
-      detailView.classList.add('hidden');
       adminView.classList.add('hidden');
-      cartView.classList.add('hidden');
+      cartItemsView.classList.add('hidden');
+      checkoutView.classList.add('hidden');
       if (page === 'home') homeView.classList.remove('hidden');
-      if (page === 'detail') detailView.classList.remove('hidden');
       if (page === 'admin') adminView.classList.remove('hidden');
-      if (page === 'cart') cartView.classList.remove('hidden');
+      if (page === 'items') cartItemsView.classList.remove('hidden');
+      if (page === 'checkout') checkoutView.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 回到「真正的首頁」（並離開購物車模式）
+    // 回到首頁（保留購物車內容）
     function goHome() {
-      cartModeActive = false;
-      cartCurrentCategory = null;
       currentCategory = null;
-      clearQR();
       renderCategories();
+      renderCartBar();
       showPage('home');
       footerHomeBtnContainer.classList.remove('hidden');
     }
 
-    // ========== 一般模式 ==========
-    function showCategory(category) {
-      currentCategory = category;
-      detailTitle.textContent = `${category.name}  (${category.items.length} 項)`;
-      clearQR();
-      renderItems(category);
-      showPage('detail');
-      footerHomeBtnContainer.classList.remove('hidden');
-    }
-
+    // ========== 首頁六宮格 ==========
     function renderCategories() {
       categoryGrid.innerHTML = '';
       CATEGORIES.forEach(cat => {
         const card = document.createElement('div');
         card.className = `category-card ${cat.colorClass}`;
 
-        // 購物車模式：顯示已選數量徽章
         let badgeCount = 0;
-        if (cartModeActive && cart.has(cat.id)) badgeCount = cart.get(cat.id).size;
+        if (cart.has(cat.id)) badgeCount = cart.get(cat.id).size;
         if (badgeCount > 0) card.classList.add('has-cart');
 
         card.setAttribute('role', 'button');
@@ -715,117 +606,15 @@
           <div>${cat.name}</div>
         `;
 
-        // 點擊行為依模式而定
-        card.addEventListener('click', () => {
-          if (cartModeActive) {
-            // 購物車模式：直接進入品項挑選（使用購物車的挑選畫面）
-            openCartCategory(cat);
-          } else {
-            showCategory(cat);
-          }
-        });
+        card.addEventListener('click', () => openCartCategory(cat));
         card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            card.click();
-          }
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
         });
         categoryGrid.appendChild(card);
       });
     }
 
-    // 一般模式：品項列表
-    function renderItems(category) {
-      itemsGrid.innerHTML = '';
-      const validItems = category.items.filter(v => v && v.trim() !== '');
-      if (validItems.length === 0) { itemsGrid.innerHTML = '<div class="err">此分類暫無品項</div>'; return; }
-      validItems.forEach(itemValue => {
-        const tile = document.createElement('div');
-        tile.className = 'item-tile';
-        tile.setAttribute('role', 'button');
-        tile.setAttribute('tabindex', '0');
-        tile.dataset.value = itemValue;
-        tile.innerHTML = `<span class="item-name">${itemValue}</span><span class="item-qr-indicator">QR</span>`;
-        tile.addEventListener('click', (e) => {
-          e.stopPropagation();
-          document.querySelectorAll('.item-tile.active').forEach(el => el.classList.remove('active'));
-          tile.classList.add('active');
-          generateQRForItem(itemValue, category.name);
-        });
-        tile.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tile.click(); }
-        });
-        itemsGrid.appendChild(tile);
-      });
-    }
-
-    function generateQRForItem(itemValue, categoryName) {
-      if (!window.QRCode) {
-        if (!window._qrFallbackLoading) {
-          window._qrFallbackLoading = true;
-          const s = document.createElement('script');
-          s.src = 'https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js';
-          s.onload = () => { window._qrFallbackLoading = false; generateQRForItem(itemValue, categoryName); };
-          s.onerror = () => {
-            qrCanvasWrapper.innerHTML = '<div class="err">QR 函式庫載入失敗，請檢查網路或重新整理</div>';
-            qrPanel.classList.remove('hidden'); scrollToQR();
-          };
-          document.head.appendChild(s);
-        } else {
-          qrCanvasWrapper.innerHTML = '<div class="err">QR 函式庫載入中，請稍後再點擊</div>';
-        }
-        return;
-      }
-      if (qrInstance) { qrInstance.clear(); qrInstance = null; }
-      qrCanvasWrapper.innerHTML = '';
-      try {
-        qrInstance = new QRCode(qrCanvasWrapper, {
-          text: itemValue, width: 480, height: 480,
-          colorDark: '#000000', colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
-        qrTitle.textContent = `QR Code：${itemValue} (${categoryName})`;
-        qrPanel.classList.remove('hidden');
-        currentItemValue = itemValue;
-      } catch (e) {
-        console.error('QR 生成失敗', e);
-        qrCanvasWrapper.innerHTML = `<div class="err">QR 產生失敗：${e.message || e}</div>`;
-        qrPanel.classList.remove('hidden');
-      }
-      scrollToQR();
-    }
-
-    function scrollToQR() {
-      requestAnimationFrame(() => {
-        qrPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    }
-
-    // ========== 快速模式（購物車） ==========
-    function enterCartMode() {
-      cartModeActive = true;
-      cartCurrentCategory = null;
-      renderCategories(); // 更新首頁卡片（購物車模式）
-      renderCartBar();
-      renderCartCategoryGrid();
-      cartCategoryView.classList.remove('hidden');
-      cartItemsView.classList.add('hidden');
-      checkoutView.classList.add('hidden');
-      showPage('cart');
-      footerHomeBtnContainer.classList.remove('hidden');
-    }
-
-    // 購物車模式下的「回首頁」：回到首頁但保持在購物車模式
-    // 這樣使用者可以點選其他分類，選的號碼都會進入同一個購物車
-    function cartGoHome() {
-      // 保持 cartModeActive = true
-      cartCurrentCategory = null;
-      renderCategories(); // 更新首頁卡片（顯示已選數量徽章）
-      renderCartBar();
-      showPage('home');
-      footerHomeBtnContainer.classList.remove('hidden');
-    }
-
+    // ========== 購物車 ==========
     function renderCartBar() {
       let total = 0;
       cart.forEach(set => total += set.size);
@@ -872,56 +661,27 @@
       cart.get(catId).delete(itemValue);
       if (cart.get(catId).size === 0) cart.delete(catId);
       renderCartBar();
-      if (cartCurrentCategory && cartCurrentCategory.id === catId) {
-        renderCartItems(cartCurrentCategory);
+      if (currentCategory && currentCategory.id === catId) {
+        renderCartItems(currentCategory);
       }
-      // 若目前在首頁，更新首頁卡片徽章
-      if (!homeView.classList.contains('hidden')) {
-        renderCategories();
-      }
+      if (!homeView.classList.contains('hidden')) renderCategories();
     }
 
     function clearCart() {
       cart.clear();
       renderCartBar();
-      if (cartCurrentCategory) renderCartItems(cartCurrentCategory);
+      if (currentCategory) renderCartItems(currentCategory);
       if (!homeView.classList.contains('hidden')) renderCategories();
     }
 
-    // 渲染快速模式的分類卡片
-    function renderCartCategoryGrid() {
-      cartCategoryGrid.innerHTML = '';
-      CATEGORIES.forEach(cat => {
-        const card = document.createElement('div');
-        card.className = 'cart-cat-card';
-        let pickedCount = 0;
-        if (cart.has(cat.id)) pickedCount = cart.get(cat.id).size;
-        card.innerHTML = `
-          <div class="cat-color-bar ${cat.barClass}"></div>
-          <div class="cat-icon-big">${cat.icon}</div>
-          <div class="cat-info">
-            <span class="cat-name">${cat.name}</span>
-            <span class="cat-picked">${pickedCount > 0 ? `已選 ${pickedCount} 個` : `共 ${cat.items.length} 個編號`}</span>
-          </div>
-        `;
-        card.addEventListener('click', () => openCartCategory(cat));
-        cartCategoryGrid.appendChild(card);
-      });
-    }
-
-    // 進入某分類的品項挑選（購物車模式）
+    // 進入某分類的品項挑選
     function openCartCategory(category) {
-      cartCurrentCategory = category;
-      cartCategoryView.classList.add('hidden');
-      checkoutView.classList.add('hidden');
-      cartItemsView.classList.remove('hidden');
-      cartItemsView.classList.remove('hidden');
+      currentCategory = category;
       renderCartItems(category);
-      showPage('cart');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showPage('items');
+      footerHomeBtnContainer.classList.remove('hidden');
     }
 
-    // 渲染快速模式的品項方塊（點擊切換加入/移除購物車）
     function renderCartItems(category) {
       cartDetailTitle.textContent = `${category.name} — 點擊號碼加入或移除購物車`;
       cartItemsGrid.innerHTML = '';
@@ -954,20 +714,12 @@
       });
     }
 
-    // 返回類別選擇
-    cartBackToCategoriesBtn.addEventListener('click', () => {
-      cartCurrentCategory = null;
-      cartItemsView.classList.add('hidden');
-      checkoutView.classList.add('hidden');
-      cartCategoryView.classList.remove('hidden');
-      renderCartCategoryGrid();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    // 返回首頁
+    cartBackToHomeBtn.addEventListener('click', goHome);
 
     // 清空購物車
     clearCartBtn.addEventListener('click', () => {
       clearCart();
-      renderCartCategoryGrid();
     });
 
     // 結帳
@@ -983,11 +735,7 @@
         alert('QR Code 函式庫尚未載入完成，請稍後再試。');
         return;
       }
-      cartCategoryView.classList.add('hidden');
-      cartItemsView.classList.add('hidden');
-      checkoutView.classList.remove('hidden');
       checkoutGrid.innerHTML = '';
-
       CATEGORIES.forEach(cat => {
         if (!cart.has(cat.id)) return;
         const set = cart.get(cat.id);
@@ -1023,25 +771,21 @@
           }
         });
       });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showPage('checkout');
+      footerHomeBtnContainer.classList.remove('hidden');
     }
 
-    // 結帳畫面返回快速模式
-    checkoutBackBtn.addEventListener('click', () => {
-      checkoutView.classList.add('hidden');
-      cartCategoryView.classList.remove('hidden');
-      renderCartCategoryGrid();
-      renderCartBar();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    // 結帳畫面返回首頁（保留購物車內容）
+    checkoutBackBtn.addEventListener('click', goHome);
 
-    // 結帳畫面回首頁（清空購物車）
-    checkoutBackToHomeBtn.addEventListener('click', () => {
+    // 結帳畫面：完成並回到首頁（清空購物車）
+    checkoutClearAndHomeBtn.addEventListener('click', () => {
       cart.clear();
-      cartModeActive = false;
+      currentCategory = null;
       renderCartBar();
-      goHome();
+      renderCategories();
+      showPage('home');
+      footerHomeBtnContainer.classList.remove('hidden');
     });
 
     // ========== 管理者輸出模式 ==========
@@ -1279,7 +1023,6 @@
 
     // 進入管理者模式
     adminEntryBtn.addEventListener('click', () => {
-      cartModeActive = false;
       selectedCategoryIds.clear();
       renderAdminCategories();
       showPage('admin');
@@ -1287,25 +1030,14 @@
     });
 
     adminBackBtn.addEventListener('click', goHome);
-    backToHomeBtn.addEventListener('click', goHome);
 
-    // 底部「回到首頁」按鈕：若在購物車模式中，回到首頁但保留購物車模式
-    footerHomeBtn.addEventListener('click', () => {
-      if (cartModeActive && !cartView.classList.contains('hidden')) {
-        cartGoHome();
-      } else if (cartModeActive && !homeView.classList.contains('hidden')) {
-        // 已經在首頁且購物車模式，維持現狀
-        cartGoHome();
-      } else {
-        goHome();
-      }
-    });
+    // 底部「回到首頁」按鈕
+    footerHomeBtn.addEventListener('click', goHome);
 
-    // 進入快速模式
-    cartEntryBtn.addEventListener('click', enterCartMode);
-
+    // ---------- 初始化 ----------
     function init() {
       renderCategories();
+      renderCartBar();
       showPage('home');
       footerHomeBtnContainer.classList.remove('hidden');
     }
