@@ -8,7 +8,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    padding: 24px;
+    padding: 24px 24px 110px; /* 底部預留空間給固定操作列 */
     background: #f0f2f5;
     font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif;
     color: #1e1e1e;
@@ -127,7 +127,7 @@
   }
   .item-tile.in-cart .cart-badge { display: flex; }
 
-  /* ★★★ IPAD 編碼分隔紅線 ★★★ */
+  /* IPAD 編碼分隔紅線 */
   .ipad-divider-line {
     grid-column: 1 / -1;
     display: flex;
@@ -135,52 +135,21 @@
     gap: 12px;
     margin: 10px 0 4px;
   }
-  .ipad-divider-line .line {
-    flex: 1;
-    height: 4px;
-    background: #e74c3c;
-    border-radius: 2px;
-  }
+  .ipad-divider-line .line { flex: 1; height: 4px; background: #e74c3c; border-radius: 2px; }
   .ipad-divider-line .divider-label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #c0392b;
-    white-space: nowrap;
-    background: #fff5f5;
-    border: 1.5px solid #e74c3c;
-    padding: 2px 14px;
-    border-radius: 30px;
+    font-size: 0.82rem; font-weight: 700; color: #c0392b; white-space: nowrap;
+    background: #fff5f5; border: 1.5px solid #e74c3c; padding: 2px 14px; border-radius: 30px;
   }
 
-  /* 管理者預覽中的紅線分隔 */
-  .admin-ipad-divider {
-    margin-top: 18px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .admin-ipad-divider .line { flex: 1; height: 4px; background: #e74c3c; border-radius: 2px; }
-  .admin-ipad-divider .label { font-size: 0.8rem; font-weight: 700; color: #c0392b; white-space: nowrap; }
-
-  /* 結帳畫面中的紅線分隔 */
   .checkout-ipad-divider {
     grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin: 4px 0;
+    display: flex; align-items: center; gap: 14px; margin: 4px 0;
   }
   .checkout-ipad-divider .line { flex: 1; height: 5px; background: #e74c3c; border-radius: 3px; }
   .checkout-ipad-divider .label {
     font-size: 0.95rem; font-weight: 700; color: #c0392b;
     background: #fff5f5; border: 2px solid #e74c3c;
     padding: 4px 18px; border-radius: 30px; white-space: nowrap;
-  }
-
-  .footer-home-btn {
-    display: flex; justify-content: center; margin-top: 8px; margin-bottom: 20px;
-    padding-top: 16px; border-top: 2px solid #e2e8f0; width: 100%;
   }
 
   .btn-home {
@@ -308,71 +277,34 @@
     font-size: 1.15rem; font-weight: 700; color: #2d3748; margin-bottom: 16px;
     display: flex; align-items: center; gap: 8px;
   }
-  .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; }
-  .preview-card {
-    background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 8px;
-    display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
-  }
-  .preview-card .preview-qr {
-    width: 100%; max-width: 100px; aspect-ratio: 1/1; background: #fff; padding: 4px;
-    border-radius: 6px; display: flex; align-items: center; justify-content: center;
-  }
-  .preview-card .preview-qr canvas, .preview-card .preview-qr img { width: 100%!important; height: 100%!important; display: block; }
-  .preview-card .preview-label { font-size: 0.78rem; font-weight: 700; color: #1a202c; word-break: break-word; line-height: 1.2; }
-
   .pdf-sim-preview {
-    margin-top: 26px;
-    padding-top: 22px;
-    border-top: 2px dashed #e2e8f0;
+    margin-top: 26px; padding-top: 22px; border-top: 2px dashed #e2e8f0;
   }
   .pdf-sim-preview h3 {
     font-size: 1.15rem; font-weight: 700; color: #2d3748; margin-bottom: 16px;
     display: flex; align-items: center; gap: 8px;
   }
   .pdf-sim-preview .sim-note {
-    font-size: 0.82rem; color: #718096; margin-bottom: 12px;
-    line-height: 1.6;
+    font-size: 0.82rem; color: #718096; margin-bottom: 12px; line-height: 1.6;
   }
   .sim-page {
-    background: #fff;
-    border: 2px solid #cbd5e0;
-    border-radius: 10px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-    margin: 0 auto 24px;
-    position: relative;
-    overflow: hidden;
+    background: #fff; border: 2px solid #cbd5e0; border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08); margin: 0 auto 24px;
+    position: relative; overflow: hidden;
   }
   .sim-page-label {
     position: absolute; top: 6px; left: 10px;
-    font-size: 0.7rem; color: #a0aec0; font-weight: 600;
-    pointer-events: none;
+    font-size: 0.7rem; color: #a0aec0; font-weight: 600; pointer-events: none;
   }
-  .sim-grid {
-    display: grid;
-    align-content: start;
-  }
+  .sim-grid { display: grid; align-content: start; }
   .sim-cell {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    overflow: hidden;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-start; overflow: hidden;
   }
-  .sim-cell .sim-qr {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    background: #000;
-    border-radius: 2px;
-  }
+  .sim-cell .sim-qr { width: 100%; aspect-ratio: 1 / 1; background: #000; border-radius: 2px; }
   .sim-cell .sim-label {
-    width: 100%;
-    text-align: center;
-    color: #1a202c;
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    line-height: 1.2;
+    width: 100%; text-align: center; color: #1a202c; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
   }
 
   .downloading-overlay {
@@ -392,24 +324,42 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   .downloading-box p { font-weight: 600; color: #2d3748; font-size: 1rem; }
 
-  /* ====== 購物車列 / 結帳樣式 ====== */
-  .cart-bar {
-    position: sticky; top: 0; z-index: 500;
-    background: #fff; border: 1px solid #e2e8f0; border-radius: 20px;
-    padding: 14px 20px; margin-bottom: 22px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+  /* ====== 底部固定懸浮操作列（隨畫面捲動一直跟著） ====== */
+  .floating-cart-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: min(1060px, calc(100% - 32px));
+    z-index: 1000;
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 12px 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
   }
-  .cart-bar .cart-info { font-weight: 700; color: #1e2a3a; font-size: 1.05rem; margin-right: auto; display: flex; align-items: center; gap: 8px; }
-  .cart-bar .cart-count-badge {
+  .floating-cart-bar .cart-info {
+    font-weight: 700; color: #1e2a3a; font-size: 1.05rem;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  }
+  .floating-cart-bar .cart-count-badge {
     background: #e67e22; color: #fff; border-radius: 50px; padding: 2px 12px;
     font-size: 0.9rem; font-weight: 700;
   }
-  .cart-bar .cart-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .floating-cart-bar .cart-chips {
+    display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto;
+    flex: 1 1 200px; padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
   .cart-chip {
     display: inline-flex; align-items: center; gap: 6px;
     background: #fff5e6; border: 1.5px solid #e67e22; color: #7a4a10;
     border-radius: 30px; padding: 4px 12px; font-size: 0.85rem; font-weight: 700;
+    white-space: nowrap; flex-shrink: 0;
   }
   .cart-chip .chip-remove {
     background: #e67e22; color: #fff; border: none; border-radius: 50%;
@@ -417,7 +367,7 @@
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
   .cart-chip .chip-remove:hover { background: #c0392b; }
-  .cart-bar .cart-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .floating-cart-bar .cart-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
   .btn-checkout {
     background: #27ae60; color: #fff; border: none; border-radius: 50px;
     padding: 10px 26px; font-size: 1rem; font-weight: 700; cursor: pointer;
@@ -432,6 +382,12 @@
     display: inline-flex; align-items: center; gap: 8px;
   }
   .btn-clear-cart:hover { background: #cbd5e0; }
+  .btn-home-floating {
+    background: #1e2a3a; color: #fff; border: none; border-radius: 50px;
+    padding: 10px 22px; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-home-floating:hover { background: #2d3f55; }
 
   .cart-detail-section {
     background: #fff; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
@@ -460,56 +416,42 @@
     padding: 8px 4px;
   }
   .checkout-qr-card {
-    background: #f7fafc;
-    border: 2px solid #e2e8f0;
-    border-radius: 22px;
-    padding: 28px 20px 26px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-    text-align: center;
+    background: #f7fafc; border: 2px solid #e2e8f0; border-radius: 22px;
+    padding: 28px 20px 26px; display: flex; flex-direction: column;
+    align-items: center; gap: 18px; text-align: center;
     box-shadow: 0 6px 18px rgba(0,0,0,0.05);
   }
   .checkout-qr-card .co-cat-tag {
-    font-size: 0.95rem;
-    font-weight: 700;
-    padding: 8px 26px;
-    border-radius: 40px;
-    color: #fff;
-    letter-spacing: 0.03em;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    font-size: 0.95rem; font-weight: 700; padding: 8px 26px; border-radius: 40px;
+    color: #fff; letter-spacing: 0.03em; box-shadow: 0 3px 8px rgba(0,0,0,0.12);
   }
   .checkout-qr-card .co-qr-wrap {
-    width: 100%;
-    max-width: 240px;
-    aspect-ratio: 1 / 1;
-    background: #fff;
-    padding: 14px;
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #e2e8f0;
+    width: 100%; max-width: 240px; aspect-ratio: 1 / 1; background: #fff;
+    padding: 14px; border-radius: 18px; display: flex; align-items: center;
+    justify-content: center; border: 2px solid #e2e8f0;
     box-shadow: 0 4px 14px rgba(0,0,0,0.06);
   }
   .checkout-qr-card .co-qr-wrap canvas,
-  .checkout-qr-card .co-qr-wrap img {
-    width: 100%!important;
-    height: 100%!important;
-    display: block;
-  }
+  .checkout-qr-card .co-qr-wrap img { width: 100%!important; height: 100%!important; display: block; }
   .checkout-qr-card .co-label {
-    font-weight: 700;
-    font-size: 1.35rem;
-    color: #1a202c;
-    letter-spacing: 0.04em;
-    margin-top: 4px;
+    font-weight: 700; font-size: 1.35rem; color: #1a202c;
+    letter-spacing: 0.04em; margin-top: 4px;
   }
 
   .checkout-actions {
     display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
     margin-top: 26px; padding-top: 20px; border-top: 1px solid #e2e8f0;
+  }
+
+  @media (max-width: 700px) {
+    .floating-cart-bar {
+      width: calc(100% - 20px);
+      padding: 10px 14px;
+      gap: 8px 10px;
+      bottom: 10px;
+    }
+    .floating-cart-bar .cart-chips { flex: 1 1 100%; order: 3; }
+    .floating-cart-bar .cart-actions { margin-left: 0; }
   }
 
   @media (max-width: 600px) {
@@ -518,22 +460,13 @@
     .btn-primary, .btn-secondary, .btn-download-pdf { width: 100%; justify-content: center; }
     .downloading-box { padding: 26px 30px; }
     .settings-grid { grid-template-columns: 1fr; }
-    .cart-bar { flex-direction: column; align-items: stretch; }
-    .cart-bar .cart-actions { justify-content: center; }
     .items-action-bar { flex-direction: column; align-items: stretch; }
     .items-action-bar .action-bar-buttons { justify-content: center; }
     .checkout-header { flex-direction: column; align-items: stretch; }
     .checkout-header-buttons { justify-content: center; }
-    .checkout-grid {
-      grid-template-columns: 1fr;
-      gap: 48px;
-    }
-    .checkout-qr-card {
-      padding: 32px 18px 30px;
-    }
-    .checkout-qr-card .co-qr-wrap {
-      max-width: 280px;
-    }
+    .checkout-grid { grid-template-columns: 1fr; gap: 48px; }
+    .checkout-qr-card { padding: 32px 18px 30px; }
+    .checkout-qr-card .co-qr-wrap { max-width: 280px; }
   }
 </style>
 </head>
@@ -546,19 +479,6 @@
     <div class="home-entries">
       <button class="btn-entry btn-admin" id="adminEntryBtn" type="button">🛠️ 管理者輸出模式</button>
     </div>
-
-    <!-- 購物車列 -->
-    <div class="cart-bar" id="cartBarHome">
-      <div class="cart-info">
-        🛒 已選 <span class="cart-count-badge" id="cartCountBadgeHome">0</span> 項
-      </div>
-      <div class="cart-chips" id="cartChipsHome"></div>
-      <div class="cart-actions">
-        <button class="btn-clear-cart" id="clearCartBtnHome" type="button">🗑️ 清空</button>
-        <button class="btn-checkout" id="checkoutBtnHome" type="button" disabled>✅ 結帳</button>
-      </div>
-    </div>
-
     <div class="grid-6" id="categoryGrid"></div>
   </div>
 
@@ -569,8 +489,6 @@
         <h2 class="action-bar-title" id="cartDetailTitle"></h2>
         <div class="action-bar-buttons">
           <button class="back-to-home-btn" id="cartBackToHomeBtn" type="button">← 返回首頁</button>
-          <button class="btn-clear-cart" id="clearCartBtnItems" type="button">🗑️ 清空</button>
-          <button class="btn-checkout" id="checkoutBtnItems" type="button" disabled>✅ 結帳</button>
         </div>
       </div>
       <div class="items-grid" id="cartItemsGrid"></div>
@@ -584,13 +502,9 @@
         <h2>✅ 結帳完成 — 您的 QR Code</h2>
         <div class="checkout-header-buttons">
           <button class="back-to-home-btn" id="checkoutBackBtn" type="button">← 返回首頁</button>
-          <button class="btn-clear-cart" id="clearCartBtnCheckout" type="button">🗑️ 清空</button>
         </div>
       </div>
       <div class="checkout-grid" id="checkoutGrid"></div>
-      <div class="checkout-actions">
-        <button class="btn-secondary" id="checkoutClearAndHomeBtn" type="button">🏠 完成並回到首頁</button>
-      </div>
     </div>
   </div>
 
@@ -647,7 +561,6 @@
         </button>
       </div>
 
-      <!-- 同步版面預覽 -->
       <div class="admin-preview hidden" id="adminPreviewSection">
         <h3>📋 PDF 版面即時預覽（依目前設定同步）</h3>
         <div class="sim-note" id="simNote"></div>
@@ -655,10 +568,17 @@
       </div>
     </div>
   </div>
+</div>
 
-  <!-- 底部首頁按鈕 -->
-  <div class="footer-home-btn" id="footerHomeBtnContainer">
-    <button class="btn-home" id="footerHomeBtn" type="button">🏠 回到首頁</button>
+<!-- 底部固定懸浮購物車操作列（首頁與品項頁顯示；管理者頁隱藏） -->
+<div class="floating-cart-bar hidden" id="floatingCartBar">
+  <div class="cart-info">
+    🛒 已選 <span class="cart-count-badge" id="cartCountBadgeFloating">0</span> 項
+  </div>
+  <div class="cart-chips" id="cartChipsFloating"></div>
+  <div class="cart-actions">
+    <button class="btn-clear-cart" id="clearCartBtnFloating" type="button">🗑️ 清空</button>
+    <button class="btn-checkout" id="checkoutBtnFloating" type="button" disabled>✅ 結帳</button>
   </div>
 </div>
 
@@ -677,7 +597,6 @@
 <script>
   (function() {
     // ---------- 裝備資料 ----------
-    // IPAD 分為兩組編碼，中間用紅線隔開
     const IPAD_GROUP1 = ['PC40600','PC40601','PC40602','PC40603','PC40604','PC40605','PC40606','PC40607','PC40608','PC40609'];
     const IPAD_GROUP2 = ['PC25208','PC25209','PC25210','PC25211','PC25212','PC25213','PC25214','PC25215','PC25216','PC25217'];
 
@@ -688,7 +607,6 @@
         items: ['KH-L1','KH-L2','KH-L3','KH-L4','KH-L5','KH-L6','KH-L7','KH-L8','KH-L9','KH-L10','KH-L11','KH-L12','KH-L13','KH-L14','KH-L15'] },
       { id: 'ipad', name: 'IPAD', icon: '📱', colorClass: 'card-ipad', barClass: 'bar-ipad', tagColor: '#6c5b7b',
         items: [...IPAD_GROUP1, ...IPAD_GROUP2],
-        // 定義分隔點：在第 10 個（PC40609）後面插入紅線
         dividerAfterIndex: IPAD_GROUP1.length - 1,
         dividerLabel: 'PC406xx  /  PC252xx' },
       { id: 'headset', name: '耳機', icon: '🎧', colorClass: 'card-headset', barClass: 'bar-headset', tagColor: '#3a9b7e',
@@ -716,8 +634,6 @@
     const cartItemsView = document.getElementById('cartItemsView');
     const checkoutView = document.getElementById('checkoutView');
     const categoryGrid = document.getElementById('categoryGrid');
-    const footerHomeBtn = document.getElementById('footerHomeBtn');
-    const footerHomeBtnContainer = document.getElementById('footerHomeBtnContainer');
 
     const adminEntryBtn = document.getElementById('adminEntryBtn');
     const adminBackBtn = document.getElementById('adminBackBtn');
@@ -740,21 +656,19 @@
     const gapBadge = document.getElementById('gapBadge');
     const fontSizeBadge = document.getElementById('fontSizeBadge');
 
-    const cartCountBadgeHome = document.getElementById('cartCountBadgeHome');
-    const cartChipsHome = document.getElementById('cartChipsHome');
-    const clearCartBtnHome = document.getElementById('clearCartBtnHome');
-    const checkoutBtnHome = document.getElementById('checkoutBtnHome');
+    // 浮動購物車操作列
+    const floatingCartBar = document.getElementById('floatingCartBar');
+    const cartCountBadgeFloating = document.getElementById('cartCountBadgeFloating');
+    const cartChipsFloating = document.getElementById('cartChipsFloating');
+    const clearCartBtnFloating = document.getElementById('clearCartBtnFloating');
+    const checkoutBtnFloating = document.getElementById('checkoutBtnFloating');
 
     const cartDetailTitle = document.getElementById('cartDetailTitle');
     const cartItemsGrid = document.getElementById('cartItemsGrid');
     const cartBackToHomeBtn = document.getElementById('cartBackToHomeBtn');
-    const clearCartBtnItems = document.getElementById('clearCartBtnItems');
-    const checkoutBtnItems = document.getElementById('checkoutBtnItems');
 
     const checkoutGrid = document.getElementById('checkoutGrid');
     const checkoutBackBtn = document.getElementById('checkoutBackBtn');
-    const clearCartBtnCheckout = document.getElementById('clearCartBtnCheckout');
-    const checkoutClearAndHomeBtn = document.getElementById('checkoutClearAndHomeBtn');
 
     // ---------- 輔助 ----------
     function showPage(page) {
@@ -762,10 +676,24 @@
       adminView.classList.add('hidden');
       cartItemsView.classList.add('hidden');
       checkoutView.classList.add('hidden');
-      if (page === 'home') homeView.classList.remove('hidden');
-      if (page === 'admin') adminView.classList.remove('hidden');
-      if (page === 'items') cartItemsView.classList.remove('hidden');
-      if (page === 'checkout') checkoutView.classList.remove('hidden');
+
+      if (page === 'home') {
+        homeView.classList.remove('hidden');
+        floatingCartBar.classList.remove('hidden');
+      }
+      if (page === 'items') {
+        cartItemsView.classList.remove('hidden');
+        floatingCartBar.classList.remove('hidden');
+      }
+      if (page === 'checkout') {
+        checkoutView.classList.remove('hidden');
+        floatingCartBar.classList.remove('hidden');
+      }
+      if (page === 'admin') {
+        adminView.classList.remove('hidden');
+        // 管理者模式不顯示浮動購物車列
+        floatingCartBar.classList.add('hidden');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -774,7 +702,6 @@
       renderCategories();
       renderCartBars();
       showPage('home');
-      footerHomeBtnContainer.classList.remove('hidden');
     }
 
     // ========== 首頁六宮格 ==========
@@ -809,25 +736,24 @@
       let total = 0;
       cart.forEach(set => total += set.size);
 
-      cartCountBadgeHome.textContent = total;
-      checkoutBtnHome.disabled = total === 0;
-      cartChipsHome.innerHTML = '';
+      cartCountBadgeFloating.textContent = total;
+      checkoutBtnFloating.disabled = total === 0;
+
+      cartChipsFloating.innerHTML = '';
       if (total === 0) {
         const empty = document.createElement('span');
-        empty.style.cssText = 'color:#a0aec0;font-size:0.85rem;';
+        empty.style.cssText = 'color:#a0aec0;font-size:0.85rem;white-space:nowrap;';
         empty.textContent = '尚未選擇任何裝備';
-        cartChipsHome.appendChild(empty);
+        cartChipsFloating.appendChild(empty);
       } else {
         cart.forEach((set, catId) => {
           const cat = CATEGORIES.find(c => c.id === catId);
           if (!cat) return;
           set.forEach(itemValue => {
-            cartChipsHome.appendChild(createChip(cat, itemValue));
+            cartChipsFloating.appendChild(createChip(cat, itemValue));
           });
         });
       }
-
-      if (checkoutBtnItems) checkoutBtnItems.disabled = total === 0;
     }
 
     function createChip(cat, itemValue) {
@@ -859,6 +785,8 @@
       renderCartBars();
       if (currentCategory && currentCategory.id === catId) renderCartItems(currentCategory);
       if (!homeView.classList.contains('hidden')) renderCategories();
+      // 若在結帳頁，重新渲染結帳 QR
+      if (!checkoutView.classList.contains('hidden')) showCheckoutView();
     }
 
     function clearCart() {
@@ -876,10 +804,8 @@
       renderCartItems(category);
       renderCartBars();
       showPage('items');
-      footerHomeBtnContainer.classList.remove('hidden');
     }
 
-    // 建立 IPAD 紅線分隔元素（給 items-grid 用）
     function createIpadDividerElement(label) {
       const divider = document.createElement('div');
       divider.className = 'ipad-divider-line';
@@ -921,28 +847,16 @@
         });
         cartItemsGrid.appendChild(tile);
 
-        // ★ 若此分類有定義分隔點，就在該索引後插入紅線
         if (category.dividerAfterIndex === index && index < validItems.length - 1) {
           cartItemsGrid.appendChild(createIpadDividerElement(category.dividerLabel));
         }
       });
-
-      let total = 0;
-      cart.forEach(set => total += set.size);
-      if (checkoutBtnItems) checkoutBtnItems.disabled = total === 0;
     }
 
     cartBackToHomeBtn.addEventListener('click', goHome);
-    clearCartBtnHome.addEventListener('click', () => { clearCart(); });
-    clearCartBtnItems.addEventListener('click', () => { clearCart(); });
-    clearCartBtnCheckout.addEventListener('click', () => { clearCart(); });
+    clearCartBtnFloating.addEventListener('click', () => { clearCart(); });
 
-    checkoutBtnHome.addEventListener('click', () => {
-      let total = 0; cart.forEach(set => total += set.size);
-      if (total === 0) return;
-      showCheckoutView();
-    });
-    checkoutBtnItems.addEventListener('click', () => {
+    checkoutBtnFloating.addEventListener('click', () => {
       let total = 0; cart.forEach(set => total += set.size);
       if (total === 0) return;
       showCheckoutView();
@@ -954,7 +868,6 @@
       CATEGORIES.forEach(cat => {
         if (!cart.has(cat.id)) return;
         const set = cart.get(cat.id);
-        // 保留分類原始順序，並在 IPAD 分隔點插入紅線
         const validItems = cat.items.filter(v => set.has(v));
         validItems.forEach((itemValue) => {
           const originalIndex = cat.items.indexOf(itemValue);
@@ -989,7 +902,6 @@
             qrWrap.innerHTML = '<div class="err">QR 產生失敗</div>';
           }
 
-          // ★ 若此分類有定義分隔點，且目前項目正好在分隔點，插入紅線（僅當後面還有選取項目時）
           if (cat.dividerAfterIndex === originalIndex) {
             const hasLaterSelected = cat.items.slice(originalIndex + 1).some(v => set.has(v));
             if (hasLaterSelected) {
@@ -1006,18 +918,9 @@
         });
       });
       showPage('checkout');
-      footerHomeBtnContainer.classList.remove('hidden');
     }
 
     checkoutBackBtn.addEventListener('click', goHome);
-    checkoutClearAndHomeBtn.addEventListener('click', () => {
-      cart.clear();
-      currentCategory = null;
-      renderCartBars();
-      renderCategories();
-      showPage('home');
-      footerHomeBtnContainer.classList.remove('hidden');
-    });
 
     // ========== 管理者輸出模式 ==========
     function renderAdminCategories() {
@@ -1061,7 +964,6 @@
       downloadPdfBtn.disabled = count === 0;
     }
 
-    // ★ 同步模擬 PDF 版面預覽（加入 IPAD 分隔紅線提示）
     function updateSimPreview() {
       if (selectedCategoryIds.size === 0) {
         adminPreviewSection.classList.add('hidden');
@@ -1370,11 +1272,9 @@
       renderAdminCategories();
       updateSimPreview();
       showPage('admin');
-      footerHomeBtnContainer.classList.remove('hidden');
     });
 
     adminBackBtn.addEventListener('click', goHome);
-    footerHomeBtn.addEventListener('click', goHome);
 
     window.addEventListener('resize', () => {
       if (!adminView.classList.contains('hidden')) updateSimPreview();
@@ -1384,7 +1284,6 @@
       renderCategories();
       renderCartBars();
       showPage('home');
-      footerHomeBtnContainer.classList.remove('hidden');
     }
 
     if (window.QRCode) init();
