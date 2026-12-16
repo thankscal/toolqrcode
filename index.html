@@ -127,6 +127,57 @@
   }
   .item-tile.in-cart .cart-badge { display: flex; }
 
+  /* ★★★ IPAD 編碼分隔紅線 ★★★ */
+  .ipad-divider-line {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0 4px;
+  }
+  .ipad-divider-line .line {
+    flex: 1;
+    height: 4px;
+    background: #e74c3c;
+    border-radius: 2px;
+  }
+  .ipad-divider-line .divider-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #c0392b;
+    white-space: nowrap;
+    background: #fff5f5;
+    border: 1.5px solid #e74c3c;
+    padding: 2px 14px;
+    border-radius: 30px;
+  }
+
+  /* 管理者預覽中的紅線分隔 */
+  .admin-ipad-divider {
+    margin-top: 18px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .admin-ipad-divider .line { flex: 1; height: 4px; background: #e74c3c; border-radius: 2px; }
+  .admin-ipad-divider .label { font-size: 0.8rem; font-weight: 700; color: #c0392b; white-space: nowrap; }
+
+  /* 結帳畫面中的紅線分隔 */
+  .checkout-ipad-divider {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 4px 0;
+  }
+  .checkout-ipad-divider .line { flex: 1; height: 5px; background: #e74c3c; border-radius: 3px; }
+  .checkout-ipad-divider .label {
+    font-size: 0.95rem; font-weight: 700; color: #c0392b;
+    background: #fff5f5; border: 2px solid #e74c3c;
+    padding: 4px 18px; border-radius: 30px; white-space: nowrap;
+  }
+
   .footer-home-btn {
     display: flex; justify-content: center; margin-top: 8px; margin-bottom: 20px;
     padding-top: 16px; border-top: 2px solid #e2e8f0; width: 100%;
@@ -269,7 +320,6 @@
   .preview-card .preview-qr canvas, .preview-card .preview-qr img { width: 100%!important; height: 100%!important; display: block; }
   .preview-card .preview-label { font-size: 0.78rem; font-weight: 700; color: #1a202c; word-break: break-word; line-height: 1.2; }
 
-  /* 模擬 PDF 版面預覽 */
   .pdf-sim-preview {
     margin-top: 26px;
     padding-top: 22px;
@@ -497,7 +547,7 @@
       <button class="btn-entry btn-admin" id="adminEntryBtn" type="button">🛠️ 管理者輸出模式</button>
     </div>
 
-    <!-- 購物車列（首頁常駐，含清空與結帳） -->
+    <!-- 購物車列 -->
     <div class="cart-bar" id="cartBarHome">
       <div class="cart-info">
         🛒 已選 <span class="cart-count-badge" id="cartCountBadgeHome">0</span> 項
@@ -627,16 +677,20 @@
 <script>
   (function() {
     // ---------- 裝備資料 ----------
+    // IPAD 分為兩組編碼，中間用紅線隔開
+    const IPAD_GROUP1 = ['PC40600','PC40601','PC40602','PC40603','PC40604','PC40605','PC40606','PC40607','PC40608','PC40609'];
+    const IPAD_GROUP2 = ['PC25208','PC25209','PC25210','PC25211','PC25212','PC25213','PC25214','PC25215','PC25216','PC25217'];
+
     const CATEGORIES = [
       { id: 'walkie', name: '對講機', icon: '📻', colorClass: 'card-walkie', barClass: 'bar-walkie', tagColor: '#2b6e9e',
         items: ['KH-W1','KH-W2','KH-W3','KH-W4','KH-W5','KH-W6','KH-W7','KH-W8','KH-W9','KH-W10','KH-W11','KH-W12','KH-W13','KH-W14','KH-W15','KH-W16'] },
       { id: 'flashlight', name: '手電筒', icon: '🔦', colorClass: 'card-flashlight', barClass: 'bar-flashlight', tagColor: '#e67e22',
         items: ['KH-L1','KH-L2','KH-L3','KH-L4','KH-L5','KH-L6','KH-L7','KH-L8','KH-L9','KH-L10','KH-L11','KH-L12','KH-L13','KH-L14','KH-L15'] },
       { id: 'ipad', name: 'IPAD', icon: '📱', colorClass: 'card-ipad', barClass: 'bar-ipad', tagColor: '#6c5b7b',
-        items: [
-          'PC40600','PC40601','PC40602','PC40603','PC40604','PC40605','PC40606','PC40607','PC40608','PC40609',
-          'PC25208','PC25209','PC25210','PC25211','PC25212','PC25213','PC25214','PC25215','PC25216','PC25217'
-        ] },
+        items: [...IPAD_GROUP1, ...IPAD_GROUP2],
+        // 定義分隔點：在第 10 個（PC40609）後面插入紅線
+        dividerAfterIndex: IPAD_GROUP1.length - 1,
+        dividerLabel: 'PC406xx  /  PC252xx' },
       { id: 'headset', name: '耳機', icon: '🎧', colorClass: 'card-headset', barClass: 'bar-headset', tagColor: '#3a9b7e',
         items: ['KH-H1','KH-H2','KH-H3','KH-H4','KH-H7','R111','KH-AW1','KH-AW2','KH-AW3','KH-AW4','KH-AW5','KH-AW6','KH-AW7','KH-AW8','KH-AW9','KH-AW10','KH-AW11'] },
       { id: 'aibus', name: 'AIBUS PIN', icon: '📌', colorClass: 'card-aibus', barClass: 'bar-aibus', tagColor: '#b03e4e',
@@ -825,13 +879,25 @@
       footerHomeBtnContainer.classList.remove('hidden');
     }
 
+    // 建立 IPAD 紅線分隔元素（給 items-grid 用）
+    function createIpadDividerElement(label) {
+      const divider = document.createElement('div');
+      divider.className = 'ipad-divider-line';
+      divider.innerHTML = `
+        <div class="line"></div>
+        <div class="divider-label">${label || 'PC406xx  /  PC252xx'}</div>
+        <div class="line"></div>
+      `;
+      return divider;
+    }
+
     function renderCartItems(category) {
       cartDetailTitle.textContent = `${category.name} — 點擊號碼加入或移除購物車`;
       cartItemsGrid.innerHTML = '';
       const validItems = category.items.filter(v => v && v.trim() !== '');
       const selectedSet = cart.get(category.id) || new Set();
 
-      validItems.forEach(itemValue => {
+      validItems.forEach((itemValue, index) => {
         const tile = document.createElement('div');
         tile.className = 'item-tile' + (selectedSet.has(itemValue) ? ' in-cart' : '');
         tile.setAttribute('role', 'button');
@@ -854,6 +920,11 @@
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tile.click(); }
         });
         cartItemsGrid.appendChild(tile);
+
+        // ★ 若此分類有定義分隔點，就在該索引後插入紅線
+        if (category.dividerAfterIndex === index && index < validItems.length - 1) {
+          cartItemsGrid.appendChild(createIpadDividerElement(category.dividerLabel));
+        }
       });
 
       let total = 0;
@@ -883,7 +954,11 @@
       CATEGORIES.forEach(cat => {
         if (!cart.has(cat.id)) return;
         const set = cart.get(cat.id);
-        set.forEach(itemValue => {
+        // 保留分類原始順序，並在 IPAD 分隔點插入紅線
+        const validItems = cat.items.filter(v => set.has(v));
+        validItems.forEach((itemValue) => {
+          const originalIndex = cat.items.indexOf(itemValue);
+
           const card = document.createElement('div');
           card.className = 'checkout-qr-card';
 
@@ -912,6 +987,21 @@
             });
           } catch (e) {
             qrWrap.innerHTML = '<div class="err">QR 產生失敗</div>';
+          }
+
+          // ★ 若此分類有定義分隔點，且目前項目正好在分隔點，插入紅線（僅當後面還有選取項目時）
+          if (cat.dividerAfterIndex === originalIndex) {
+            const hasLaterSelected = cat.items.slice(originalIndex + 1).some(v => set.has(v));
+            if (hasLaterSelected) {
+              const divider = document.createElement('div');
+              divider.className = 'checkout-ipad-divider';
+              divider.innerHTML = `
+                <div class="line"></div>
+                <div class="label">${cat.dividerLabel || 'PC406xx / PC252xx'}</div>
+                <div class="line"></div>
+              `;
+              checkoutGrid.appendChild(divider);
+            }
           }
         });
       });
@@ -971,7 +1061,7 @@
       downloadPdfBtn.disabled = count === 0;
     }
 
-    // ★ 同步模擬 PDF 版面預覽
+    // ★ 同步模擬 PDF 版面預覽（加入 IPAD 分隔紅線提示）
     function updateSimPreview() {
       if (selectedCategoryIds.size === 0) {
         adminPreviewSection.classList.add('hidden');
@@ -1309,4 +1399,4 @@
   })();
 </script>
 </body>
-     </html>
+</html>
