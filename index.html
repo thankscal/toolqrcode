@@ -377,7 +377,6 @@
     margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0;
   }
   .items-action-bar .action-bar-title { font-size: 1.7rem; font-weight: 700; color: #1e2a3a; margin-right: auto; }
-  .items-action-bar .action-bar-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
 
   .checkout-view {
     background: #fff; border-radius: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
@@ -507,8 +506,13 @@
             <div class="range-hint"><span>1</span><span>20</span></div>
           </div>
           <div class="setting-item">
-            <label>QR 間距 <span class="value-badge" id="gapBadge">2 mm</span></label>
-            <input type="range" id="gapRange" min="0" max="20" step="0.5" value="2">
+            <label>左右間距（同排） <span class="value-badge" id="gapXBadge">2 mm</span></label>
+            <input type="range" id="gapXRange" min="0" max="20" step="0.5" value="2">
+            <div class="range-hint"><span>0 mm</span><span>20 mm</span></div>
+          </div>
+          <div class="setting-item">
+            <label>上下間距（兩排） <span class="value-badge" id="gapYBadge">2 mm</span></label>
+            <input type="range" id="gapYRange" min="0" max="20" step="0.5" value="2">
             <div class="range-hint"><span>0 mm</span><span>20 mm</span></div>
           </div>
           <div class="setting-item">
@@ -534,7 +538,7 @@
   </div>
 </div>
 
-<!-- 底部固定懸浮操作列（首頁、品項頁、結帳頁顯示；管理者頁隱藏） -->
+<!-- 底部固定懸浮操作列 -->
 <div class="floating-cart-bar hidden" id="floatingCartBar">
   <div class="cart-info">
     🛒 已選 <span class="cart-count-badge" id="cartCountBadgeFloating">0</span> 項
@@ -579,7 +583,7 @@
       { id: 'aibus', name: 'AIBUS PIN', icon: '📌', colorClass: 'card-aibus', barClass: 'bar-aibus', tagColor: '#b03e4e',
         items: ['KH-A1','KH-A2','KH-A3','KH-A4','KH-A5','KH-A6','KH-A7','KH-A8','KH-A9','KH-A10','KH-A11','KH-A12'] },
       { id: 'boeing', name: 'BOEING PIN', icon: '🔩', colorClass: 'card-boeing', barClass: 'bar-boeing', tagColor: '#2c3e50',
-        items: ['KH-B1','KH-B2','KH-B3','KH-B4','KH-B5','KH-B6'] }
+        items: ['KH-B01','KH-B02','KH-B03','KH-B04','KH-B05','KH-B06'] }
     ];
 
     // ---------- 狀態 ----------
@@ -588,7 +592,8 @@
 
     let qrWidthCm = 1.2;
     let perRow = 10;
-    let gapMm = 2;
+    let gapXMm = 2;   // 左右間距（同排）
+    let gapYMm = 2;   // 上下間距（兩排）
     let fontSizePt = 8;
 
     const cart = new Map();
@@ -615,10 +620,12 @@
     const cmInput = document.getElementById('cmInput');
     const cmBadge = document.getElementById('cmBadge');
     const perRowRange = document.getElementById('perRowRange');
-    const gapRange = document.getElementById('gapRange');
+    const gapXRange = document.getElementById('gapXRange');
+    const gapYRange = document.getElementById('gapYRange');
     const fontSizeRange = document.getElementById('fontSizeRange');
     const perRowBadge = document.getElementById('perRowBadge');
-    const gapBadge = document.getElementById('gapBadge');
+    const gapXBadge = document.getElementById('gapXBadge');
+    const gapYBadge = document.getElementById('gapYBadge');
     const fontSizeBadge = document.getElementById('fontSizeBadge');
 
     const floatingCartBar = document.getElementById('floatingCartBar');
@@ -814,7 +821,6 @@
       });
     }
 
-    // 底部浮動按鈕事件
     homeBtnFloating.addEventListener('click', goHome);
     clearCartBtnFloating.addEventListener('click', () => { clearCart(); });
 
@@ -944,20 +950,21 @@
       const marginPt = 28;
       const headerHPt = 36;
       const qrSizePt = qrWidthCm * (72 / 2.54);
-      const gapPt = gapMm * (72 / 25.4);
+      const gapXPt = gapXMm * (72 / 25.4);
+      const gapYPt = gapYMm * (72 / 25.4);
       const labelGapPt = 2;
       const cellHPt = qrSizePt + labelGapPt + fontSizePt + 4;
 
       const usableW = A4_W - marginPt * 2;
       let actualPerRow = perRow;
-      const maxPerRowByWidth = Math.floor((usableW + gapPt) / (qrSizePt + gapPt));
+      const maxPerRowByWidth = Math.floor((usableW + gapXPt) / (qrSizePt + gapXPt));
       if (actualPerRow > maxPerRowByWidth) actualPerRow = maxPerRowByWidth;
       if (actualPerRow < 1) actualPerRow = 1;
 
       const usableHFirstPage = A4_H - marginPt * 2 - headerHPt;
       const usableHOtherPage = A4_H - marginPt * 2 - 20;
-      const rowsFirstPage = Math.max(1, Math.floor((usableHFirstPage + gapPt) / (cellHPt + gapPt)));
-      const rowsOtherPage = Math.max(1, Math.floor((usableHOtherPage + gapPt) / (cellHPt + gapPt)));
+      const rowsFirstPage = Math.max(1, Math.floor((usableHFirstPage + gapYPt) / (cellHPt + gapYPt)));
+      const rowsOtherPage = Math.max(1, Math.floor((usableHOtherPage + gapYPt) / (cellHPt + gapYPt)));
       const itemsPerFirstPage = actualPerRow * rowsFirstPage;
       const itemsPerOtherPage = actualPerRow * rowsOtherPage;
 
@@ -973,7 +980,7 @@
       }
 
       simNote.innerHTML = `
-        目前設定：QR <strong>${qrWidthCm.toFixed(1)} cm</strong>、每排 <strong>${actualPerRow} 個</strong>（設定 ${perRow}）、間距 <strong>${gapMm.toFixed(1)} mm</strong>、字型 <strong>${fontSizePt} pt</strong>。<br>
+        目前設定：QR <strong>${qrWidthCm.toFixed(1)} cm</strong>、每排 <strong>${actualPerRow} 個</strong>（設定 ${perRow}）、左右間距 <strong>${gapXMm.toFixed(1)} mm</strong>、上下間距 <strong>${gapYMm.toFixed(1)} mm</strong>、字型 <strong>${fontSizePt} pt</strong>。<br>
         預估共 <strong>${totalItems} 個 QR</strong>，約 <strong>${pageCount} 頁 A4</strong>（第一頁 ${itemsPerFirstPage} 格、其餘每頁 ${itemsPerOtherPage} 格）。
       `;
 
@@ -1004,8 +1011,8 @@
         grid.style.top = ((marginPt + headerHPt) * scale) + 'px';
         grid.style.width = (usableW * scale) + 'px';
         grid.style.gridTemplateColumns = `repeat(${actualPerRow}, ${(qrSizePt * scale)}px)`;
-        grid.style.columnGap = (gapPt * scale) + 'px';
-        grid.style.rowGap = (gapPt * scale) + 'px';
+        grid.style.columnGap = (gapXPt * scale) + 'px';
+        grid.style.rowGap = (gapYPt * scale) + 'px';
 
         const rowsThisPage = p === 0 ? rowsFirstPage : rowsOtherPage;
         const maxCells = rowsThisPage * actualPerRow;
@@ -1061,9 +1068,14 @@
       perRowBadge.textContent = perRow + ' 個';
       updateSimPreview();
     });
-    gapRange.addEventListener('input', () => {
-      gapMm = parseFloat(gapRange.value);
-      gapBadge.textContent = gapMm + ' mm';
+    gapXRange.addEventListener('input', () => {
+      gapXMm = parseFloat(gapXRange.value);
+      gapXBadge.textContent = gapXMm + ' mm';
+      updateSimPreview();
+    });
+    gapYRange.addEventListener('input', () => {
+      gapYMm = parseFloat(gapYRange.value);
+      gapYBadge.textContent = gapYMm + ' mm';
       updateSimPreview();
     });
     fontSizeRange.addEventListener('input', () => {
@@ -1125,20 +1137,21 @@
           const headerH = 36;
 
           const qrSizePt = qrWidthCm * CM_TO_PT;
-          const gapPt = gapMm * MM_TO_PT;
+          const gapXPt = gapXMm * MM_TO_PT;
+          const gapYPt = gapYMm * MM_TO_PT;
           const labelGapPt = 2;
           const cellH = qrSizePt + labelGapPt + fontSizePt + 4;
 
           const usableW = pageW - margin * 2;
           let actualPerRow = perRow;
-          const maxPerRowByWidth = Math.floor((usableW + gapPt) / (qrSizePt + gapPt));
+          const maxPerRowByWidth = Math.floor((usableW + gapXPt) / (qrSizePt + gapXPt));
           if (actualPerRow > maxPerRowByWidth) actualPerRow = maxPerRowByWidth;
           if (actualPerRow < 1) actualPerRow = 1;
 
           const usableHFirstPage = pageH - margin * 2 - headerH;
           const usableHOtherPage = pageH - margin * 2 - 20;
-          const rowsFirstPage = Math.max(1, Math.floor((usableHFirstPage + gapPt) / (cellH + gapPt)));
-          const rowsOtherPage = Math.max(1, Math.floor((usableHOtherPage + gapPt) / (cellH + gapPt)));
+          const rowsFirstPage = Math.max(1, Math.floor((usableHFirstPage + gapYPt) / (cellH + gapYPt)));
+          const rowsOtherPage = Math.max(1, Math.floor((usableHOtherPage + gapYPt) / (cellH + gapYPt)));
 
           let isFirstPage = true;
 
@@ -1170,8 +1183,8 @@
 
               while (idx < itemsData.length && row < rowsThisPage) {
                 const { itemValue, dataUrl } = itemsData[idx];
-                const x = margin + col * (qrSizePt + gapPt);
-                const y = startY + row * (cellH + gapPt);
+                const x = margin + col * (qrSizePt + gapXPt);
+                const y = startY + row * (cellH + gapYPt);
 
                 if (dataUrl) {
                   try { pdf.addImage(dataUrl, 'PNG', x, y, qrSizePt, qrSizePt); }
