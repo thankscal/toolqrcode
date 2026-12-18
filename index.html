@@ -127,26 +127,32 @@
   }
   .item-tile.in-cart .cart-badge { display: flex; }
 
-  /* IPAD 編碼分隔紅線 */
-  .ipad-divider-line {
+  /* 編碼分隔紅線（IPAD / 耳機共用） */
+  .ipad-divider-line,
+  .category-divider-line {
     grid-column: 1 / -1;
     display: flex;
     align-items: center;
     gap: 12px;
     margin: 10px 0 4px;
   }
-  .ipad-divider-line .line { flex: 1; height: 4px; background: #e74c3c; border-radius: 2px; }
-  .ipad-divider-line .divider-label {
+  .ipad-divider-line .line,
+  .category-divider-line .line { flex: 1; height: 4px; background: #e74c3c; border-radius: 2px; }
+  .ipad-divider-line .divider-label,
+  .category-divider-line .divider-label {
     font-size: 0.82rem; font-weight: 700; color: #c0392b; white-space: nowrap;
     background: #fff5f5; border: 1.5px solid #e74c3c; padding: 2px 14px; border-radius: 30px;
   }
 
-  .checkout-ipad-divider {
+  .checkout-ipad-divider,
+  .checkout-category-divider {
     grid-column: 1 / -1;
     display: flex; align-items: center; gap: 14px; margin: 4px 0;
   }
-  .checkout-ipad-divider .line { flex: 1; height: 5px; background: #e74c3c; border-radius: 3px; }
-  .checkout-ipad-divider .label {
+  .checkout-ipad-divider .line,
+  .checkout-category-divider .line { flex: 1; height: 5px; background: #e74c3c; border-radius: 3px; }
+  .checkout-ipad-divider .label,
+  .checkout-category-divider .label {
     font-size: 0.95rem; font-weight: 700; color: #c0392b;
     background: #fff5f5; border: 2px solid #e74c3c;
     padding: 4px 18px; border-radius: 30px; white-space: nowrap;
@@ -569,6 +575,10 @@
     const IPAD_GROUP1 = ['PC40600','PC40601','PC40602','PC40603','PC40604','PC40605','PC40606','PC40607','PC40608','PC40609'];
     const IPAD_GROUP2 = ['PC25208','PC25209','PC25210','PC25211','PC25212','PC25213','PC25214','PC25215','PC25216','PC25217'];
 
+    // 耳機：一般耳機 / 無線耳機（AW）分組
+    const HEADSET_WIRED = ['KH-H1','KH-H2','KH-H3','KH-H4','KH-H7','R111'];
+    const HEADSET_WIRELESS = ['KH-AW1','KH-AW2','KH-AW3','KH-AW4','KH-AW5','KH-AW6','KH-AW7','KH-AW8','KH-AW9','KH-AW10','KH-AW11'];
+
     const CATEGORIES = [
       { id: 'walkie', name: '對講機', icon: '📻', colorClass: 'card-walkie', barClass: 'bar-walkie', tagColor: '#2b6e9e',
         items: ['KH-W1','KH-W2','KH-W3','KH-W4','KH-W5','KH-W6','KH-W7','KH-W8','KH-W9','KH-W10','KH-W11','KH-W12','KH-W13','KH-W14','KH-W15','KH-W16'] },
@@ -579,7 +589,9 @@
         dividerAfterIndex: IPAD_GROUP1.length - 1,
         dividerLabel: 'PC406xx  /  PC252xx' },
       { id: 'headset', name: '耳機', icon: '🎧', colorClass: 'card-headset', barClass: 'bar-headset', tagColor: '#3a9b7e',
-        items: ['KH-H1','KH-H2','KH-H3','KH-H4','KH-H7','R111','KH-AW1','KH-AW2','KH-AW3','KH-AW4','KH-AW5','KH-AW6','KH-AW7','KH-AW8','KH-AW9','KH-AW10','KH-AW11'] },
+        items: [...HEADSET_WIRED, ...HEADSET_WIRELESS],
+        dividerAfterIndex: HEADSET_WIRED.length - 1,
+        dividerLabel: '一般耳機  /  無線耳機 (AW)' },
       { id: 'aibus', name: 'AIBUS PIN', icon: '📌', colorClass: 'card-aibus', barClass: 'bar-aibus', tagColor: '#b03e4e',
         items: ['KH-A1','KH-A2','KH-A3','KH-A4','KH-A5','KH-A6','KH-A7','KH-A8','KH-A9','KH-A10','KH-A11','KH-A12'] },
       { id: 'boeing', name: 'BOEING PIN', icon: '🔩', colorClass: 'card-boeing', barClass: 'bar-boeing', tagColor: '#2c3e50',
@@ -774,12 +786,13 @@
       showPage('items');
     }
 
-    function createIpadDividerElement(label) {
+    // 建立分類中的紅線分隔元素（品項挑選頁面用）
+    function createCategoryDividerElement(label, isIpad) {
       const divider = document.createElement('div');
-      divider.className = 'ipad-divider-line';
+      divider.className = isIpad ? 'ipad-divider-line' : 'category-divider-line';
       divider.innerHTML = `
         <div class="line"></div>
-        <div class="divider-label">${label || 'PC406xx  /  PC252xx'}</div>
+        <div class="divider-label">${label}</div>
         <div class="line"></div>
       `;
       return divider;
@@ -815,8 +828,11 @@
         });
         cartItemsGrid.appendChild(tile);
 
+        // 若此分類有定義分隔點，就在該索引後插入紅線
         if (category.dividerAfterIndex === index && index < validItems.length - 1) {
-          cartItemsGrid.appendChild(createIpadDividerElement(category.dividerLabel));
+          cartItemsGrid.appendChild(
+            createCategoryDividerElement(category.dividerLabel, category.id === 'ipad')
+          );
         }
       });
     }
@@ -870,14 +886,15 @@
             qrWrap.innerHTML = '<div class="err">QR 產生失敗</div>';
           }
 
+          // 結帳畫面的紅線分隔（IPAD / 耳機）
           if (cat.dividerAfterIndex === originalIndex) {
             const hasLaterSelected = cat.items.slice(originalIndex + 1).some(v => set.has(v));
             if (hasLaterSelected) {
               const divider = document.createElement('div');
-              divider.className = 'checkout-ipad-divider';
+              divider.className = cat.id === 'ipad' ? 'checkout-ipad-divider' : 'checkout-category-divider';
               divider.innerHTML = `
                 <div class="line"></div>
-                <div class="label">${cat.dividerLabel || 'PC406xx / PC252xx'}</div>
+                <div class="label">${cat.dividerLabel}</div>
                 <div class="line"></div>
               `;
               checkoutGrid.appendChild(divider);
