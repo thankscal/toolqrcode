@@ -581,7 +581,7 @@
 
     const CATEGORIES = [
       { id: 'walkie', name: '對講機', icon: '📻', colorClass: 'card-walkie', barClass: 'bar-walkie', tagColor: '#2b6e9e',
-        items: ['KH-W1','KH-W2','KH-W3','KH-W4','KH-W5','KH-W6','KH-W7','KH-W8','KH-W9','KH-W10','KH-W11','KH-W12','KH-W13','KH-W14','KH-W15','KH-W16'] },
+        items: ['KH-W1','KH-W2','KH-W3','KH-W4','KH-W5','KH-W6','KH-W7','KH-W8','KH-W9','KH-W10','KH-W11','KH-W12','KH-W13','KH-W14','KH-W15','KH-W16','KH-W17'] },
       { id: 'flashlight', name: '手電筒', icon: '🔦', colorClass: 'card-flashlight', barClass: 'bar-flashlight', tagColor: '#e67e22',
         items: ['KH-L1','KH-L2','KH-L3','KH-L4','KH-L5','KH-L6','KH-L7','KH-L8','KH-L9','KH-L10','KH-L11','KH-L12','KH-L13','KH-L14','KH-L15'] },
       { id: 'ipad', name: 'IPAD', icon: '📱', colorClass: 'card-ipad', barClass: 'bar-ipad', tagColor: '#6c5b7b',
@@ -604,8 +604,8 @@
 
     let qrWidthCm = 1.2;
     let perRow = 10;
-    let gapXMm = 2;   // 左右間距（同排）
-    let gapYMm = 2;   // 上下間距（兩排）
+    let gapXMm = 2;
+    let gapYMm = 2;
     let fontSizePt = 8;
 
     const cart = new Map();
@@ -786,7 +786,6 @@
       showPage('items');
     }
 
-    // 建立分類中的紅線分隔元素（品項挑選頁面用）
     function createCategoryDividerElement(label, isIpad) {
       const divider = document.createElement('div');
       divider.className = isIpad ? 'ipad-divider-line' : 'category-divider-line';
@@ -828,7 +827,6 @@
         });
         cartItemsGrid.appendChild(tile);
 
-        // 若此分類有定義分隔點，就在該索引後插入紅線
         if (category.dividerAfterIndex === index && index < validItems.length - 1) {
           cartItemsGrid.appendChild(
             createCategoryDividerElement(category.dividerLabel, category.id === 'ipad')
@@ -886,7 +884,6 @@
             qrWrap.innerHTML = '<div class="err">QR 產生失敗</div>';
           }
 
-          // 結帳畫面的紅線分隔（IPAD / 耳機）
           if (cat.dividerAfterIndex === originalIndex) {
             const hasLaterSelected = cat.items.slice(originalIndex + 1).some(v => set.has(v));
             if (hasLaterSelected) {
