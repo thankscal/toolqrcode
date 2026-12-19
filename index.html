@@ -128,21 +128,21 @@
   }
   .item-tile.in-cart .cart-badge { display: flex; }
 
-  /* 編碼分隔紅線（對講機 / IPAD / 耳機共用） */
+  /* 區間標題分隔線（標題在上、項目在下） */
   .ipad-divider-line,
   .category-divider-line {
     grid-column: 1 / -1;
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 10px 0 4px;
+    margin: 8px 0 4px;
   }
   .ipad-divider-line .line,
   .category-divider-line .line { flex: 1; height: 4px; background: #e74c3c; border-radius: 2px; }
   .ipad-divider-line .divider-label,
   .category-divider-line .divider-label {
-    font-size: 0.82rem; font-weight: 700; color: #c0392b; white-space: nowrap;
-    background: #fff5f5; border: 1.5px solid #e74c3c; padding: 2px 14px; border-radius: 30px;
+    font-size: 0.85rem; font-weight: 700; color: #c0392b; white-space: nowrap;
+    background: #fff5f5; border: 1.5px solid #e74c3c; padding: 3px 16px; border-radius: 30px;
   }
 
   .checkout-ipad-divider,
@@ -589,24 +589,26 @@
     const CATEGORIES = [
       { id: 'walkie', name: '對講機', icon: '📻', colorClass: 'card-walkie', barClass: 'bar-walkie', tagColor: '#2b6e9e',
         items: WALKIE_ITEMS,
-        // 定義多個區間分隔點（每個分隔點包含 afterIndex 與標籤）
-        dividerPoints: [
-          { afterIndex: WALKIE_GROUP1.length - 1, label: 'KH-W1～W9' },
-          { afterIndex: WALKIE_GROUP1.length + WALKIE_GROUP2.length - 1, label: 'KH-W10～W15' },
-          { afterIndex: WALKIE_GROUP1.length + WALKIE_GROUP2.length + WALKIE_GROUP3.length - 1, label: '執勤組長 KH-W16～W17' },
-          { afterIndex: WALKIE_GROUP1.length + WALKIE_GROUP2.length + WALKIE_GROUP3.length + WALKIE_GROUP4.length - 1, label: '組長 KH-W18～W19' }
+        // 區間定義：每個區間有 label 與 beforeIndex（標題出現在該索引項目之前）
+        groups: [
+          { label: 'KH-W1～W9', beforeIndex: 0 },
+          { label: 'KH-W10～W15', beforeIndex: WALKIE_GROUP1.length },
+          { label: '執勤組長 KH-W16～W17', beforeIndex: WALKIE_GROUP1.length + WALKIE_GROUP2.length },
+          { label: '組長 KH-W18～W19', beforeIndex: WALKIE_GROUP1.length + WALKIE_GROUP2.length + WALKIE_GROUP3.length }
         ] },
       { id: 'flashlight', name: '手電筒', icon: '🔦', colorClass: 'card-flashlight', barClass: 'bar-flashlight', tagColor: '#e67e22',
         items: ['KH-L1','KH-L2','KH-L3','KH-L4','KH-L5','KH-L6','KH-L7','KH-L8','KH-L9','KH-L10','KH-L11','KH-L12','KH-L13','KH-L14','KH-L15'] },
       { id: 'ipad', name: 'IPAD', icon: '📱', colorClass: 'card-ipad', barClass: 'bar-ipad', tagColor: '#6c5b7b',
         items: [...IPAD_GROUP1, ...IPAD_GROUP2],
-        dividerPoints: [
-          { afterIndex: IPAD_GROUP1.length - 1, label: 'PC406xx  /  PC252xx' }
+        groups: [
+          { label: 'PC406xx', beforeIndex: 0 },
+          { label: 'PC252xx', beforeIndex: IPAD_GROUP1.length }
         ] },
       { id: 'headset', name: '耳機', icon: '🎧', colorClass: 'card-headset', barClass: 'bar-headset', tagColor: '#3a9b7e',
         items: [...HEADSET_WIRED, ...HEADSET_WIRELESS],
-        dividerPoints: [
-          { afterIndex: HEADSET_WIRED.length - 1, label: '一般耳機  /  無線耳機 (AW)' }
+        groups: [
+          { label: '一般耳機', beforeIndex: 0 },
+          { label: '無線耳機 (AW)', beforeIndex: HEADSET_WIRED.length }
         ] },
       { id: 'aibus', name: 'AIBUS PIN', icon: '📌', colorClass: 'card-aibus', barClass: 'bar-aibus', tagColor: '#b03e4e',
         items: ['KH-A1','KH-A2','KH-A3','KH-A4','KH-A5','KH-A6','KH-A7','KH-A8','KH-A9','KH-A10','KH-A11','KH-A12'] },
@@ -802,7 +804,8 @@
       showPage('items');
     }
 
-    function createCategoryDividerElement(label, isIpad) {
+    // 建立「標題在上、項目在下」的分隔標題列
+    function createGroupHeaderElement(label, isIpad) {
       const divider = document.createElement('div');
       divider.className = isIpad ? 'ipad-divider-line' : 'category-divider-line';
       divider.innerHTML = `
@@ -819,19 +822,26 @@
       const validItems = category.items.filter(v => v && v.trim() !== '');
       const selectedSet = cart.get(category.id) || new Set();
 
-      // 建立分隔點索引對應表（只保留有效的分隔點）
-      const dividerMap = new Map();
-      if (Array.isArray(category.dividerPoints)) {
-        category.dividerPoints.forEach(dp => {
-          if (typeof dp.afterIndex === 'number' &&
-              dp.afterIndex >= 0 &&
-              dp.afterIndex < validItems.length - 1) {
-            dividerMap.set(dp.afterIndex, dp.label);
+      // 建立 beforeIndex → label 對應表（標題顯示在該索引項目之前）
+      const groupHeaderMap = new Map();
+      if (Array.isArray(category.groups)) {
+        category.groups.forEach(g => {
+          if (typeof g.beforeIndex === 'number' &&
+              g.beforeIndex >= 0 &&
+              g.beforeIndex < validItems.length) {
+            groupHeaderMap.set(g.beforeIndex, g.label);
           }
         });
       }
 
       validItems.forEach((itemValue, index) => {
+        // 先插入該區間的標題列（在項目之前）
+        if (groupHeaderMap.has(index)) {
+          cartItemsGrid.appendChild(
+            createGroupHeaderElement(groupHeaderMap.get(index), category.id === 'ipad')
+          );
+        }
+
         const tile = document.createElement('div');
         tile.className = 'item-tile' + (selectedSet.has(itemValue) ? ' in-cart' : '');
         tile.setAttribute('role', 'button');
@@ -854,13 +864,6 @@
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tile.click(); }
         });
         cartItemsGrid.appendChild(tile);
-
-        // 若此索引為分隔點，插入紅線
-        if (dividerMap.has(index)) {
-          cartItemsGrid.appendChild(
-            createCategoryDividerElement(dividerMap.get(index), category.id === 'ipad')
-          );
-        }
       });
     }
 
@@ -881,16 +884,28 @@
         const set = cart.get(cat.id);
         const validItems = cat.items.filter(v => set.has(v));
 
-        // 建立分隔點索引對應表
-        const dividerMap = new Map();
-        if (Array.isArray(cat.dividerPoints)) {
-          cat.dividerPoints.forEach(dp => {
-            if (typeof dp.afterIndex === 'number') dividerMap.set(dp.afterIndex, dp.label);
+        // 建立 beforeIndex → label 對應表
+        const groupHeaderMap = new Map();
+        if (Array.isArray(cat.groups)) {
+          cat.groups.forEach(g => {
+            if (typeof g.beforeIndex === 'number') groupHeaderMap.set(g.beforeIndex, g.label);
           });
         }
 
         validItems.forEach((itemValue) => {
           const originalIndex = cat.items.indexOf(itemValue);
+
+          // 先插入該區間的標題列（在該組第一個被選中的項目之前）
+          if (groupHeaderMap.has(originalIndex)) {
+            const divider = document.createElement('div');
+            divider.className = cat.id === 'ipad' ? 'checkout-ipad-divider' : 'checkout-category-divider';
+            divider.innerHTML = `
+              <div class="line"></div>
+              <div class="label">${groupHeaderMap.get(originalIndex)}</div>
+              <div class="line"></div>
+            `;
+            checkoutGrid.appendChild(divider);
+          }
 
           const card = document.createElement('div');
           card.className = 'checkout-qr-card';
@@ -920,21 +935,6 @@
             });
           } catch (e) {
             qrWrap.innerHTML = '<div class="err">QR 產生失敗</div>';
-          }
-
-          // 結帳畫面的紅線分隔（依分隔點）
-          if (dividerMap.has(originalIndex)) {
-            const hasLaterSelected = cat.items.slice(originalIndex + 1).some(v => set.has(v));
-            if (hasLaterSelected) {
-              const divider = document.createElement('div');
-              divider.className = cat.id === 'ipad' ? 'checkout-ipad-divider' : 'checkout-category-divider';
-              divider.innerHTML = `
-                <div class="line"></div>
-                <div class="label">${dividerMap.get(originalIndex)}</div>
-                <div class="line"></div>
-              `;
-              checkoutGrid.appendChild(divider);
-            }
           }
         });
       });
