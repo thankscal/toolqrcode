@@ -20,7 +20,8 @@
 
   .app-container {
     max-width: 1100px; width: 100%; margin: 0 auto; flex: 1;
-    display: flex; flex-direction: column;
+    display: flex;
+    flex-direction: column;
   }
 
   .main-title {
@@ -127,7 +128,7 @@
   }
   .item-tile.in-cart .cart-badge { display: flex; }
 
-  /* 編碼分隔紅線（IPAD / 耳機共用） */
+  /* 編碼分隔紅線（對講機 / IPAD / 耳機共用） */
   .ipad-divider-line,
   .category-divider-line {
     grid-column: 1 / -1;
@@ -572,26 +573,41 @@
 <script>
   (function() {
     // ---------- 裝備資料 ----------
+    const WALKIE_GROUP1 = ['KH-W1','KH-W2','KH-W3','KH-W4','KH-W5','KH-W6','KH-W7','KH-W8','KH-W9'];
+    const WALKIE_GROUP2 = ['KH-W10','KH-W11','KH-W12','KH-W13','KH-W14','KH-W15'];
+    const WALKIE_GROUP3 = ['KH-W16','KH-W17']; // 執勤組長
+    const WALKIE_GROUP4 = ['KH-W18','KH-W19']; // 組長
+
     const IPAD_GROUP1 = ['PC40600','PC40601','PC40602','PC40603','PC40604','PC40605','PC40606','PC40607','PC40608','PC40609'];
     const IPAD_GROUP2 = ['PC25208','PC25209','PC25210','PC25211','PC25212','PC25213','PC25214','PC25215','PC25216','PC25217'];
 
-    // 耳機：一般耳機 / 無線耳機（AW）分組
     const HEADSET_WIRED = ['KH-H1','KH-H2','KH-H3','KH-H4','KH-H7','R111'];
     const HEADSET_WIRELESS = ['KH-AW1','KH-AW2','KH-AW3','KH-AW4','KH-AW5','KH-AW6','KH-AW7','KH-AW8','KH-AW9','KH-AW10','KH-AW11'];
 
+    const WALKIE_ITEMS = [...WALKIE_GROUP1, ...WALKIE_GROUP2, ...WALKIE_GROUP3, ...WALKIE_GROUP4];
+
     const CATEGORIES = [
       { id: 'walkie', name: '對講機', icon: '📻', colorClass: 'card-walkie', barClass: 'bar-walkie', tagColor: '#2b6e9e',
-        items: ['KH-W1','KH-W2','KH-W3','KH-W4','KH-W5','KH-W6','KH-W7','KH-W8','KH-W9','KH-W10','KH-W11','KH-W12','KH-W13','KH-W14','KH-W15','KH-W16','KH-W17'] },
+        items: WALKIE_ITEMS,
+        // 定義多個區間分隔點（每個分隔點包含 afterIndex 與標籤）
+        dividerPoints: [
+          { afterIndex: WALKIE_GROUP1.length - 1, label: 'KH-W1～W9' },
+          { afterIndex: WALKIE_GROUP1.length + WALKIE_GROUP2.length - 1, label: 'KH-W10～W15' },
+          { afterIndex: WALKIE_GROUP1.length + WALKIE_GROUP2.length + WALKIE_GROUP3.length - 1, label: '執勤組長 KH-W16～W17' },
+          { afterIndex: WALKIE_GROUP1.length + WALKIE_GROUP2.length + WALKIE_GROUP3.length + WALKIE_GROUP4.length - 1, label: '組長 KH-W18～W19' }
+        ] },
       { id: 'flashlight', name: '手電筒', icon: '🔦', colorClass: 'card-flashlight', barClass: 'bar-flashlight', tagColor: '#e67e22',
         items: ['KH-L1','KH-L2','KH-L3','KH-L4','KH-L5','KH-L6','KH-L7','KH-L8','KH-L9','KH-L10','KH-L11','KH-L12','KH-L13','KH-L14','KH-L15'] },
       { id: 'ipad', name: 'IPAD', icon: '📱', colorClass: 'card-ipad', barClass: 'bar-ipad', tagColor: '#6c5b7b',
         items: [...IPAD_GROUP1, ...IPAD_GROUP2],
-        dividerAfterIndex: IPAD_GROUP1.length - 1,
-        dividerLabel: 'PC406xx  /  PC252xx' },
+        dividerPoints: [
+          { afterIndex: IPAD_GROUP1.length - 1, label: 'PC406xx  /  PC252xx' }
+        ] },
       { id: 'headset', name: '耳機', icon: '🎧', colorClass: 'card-headset', barClass: 'bar-headset', tagColor: '#3a9b7e',
         items: [...HEADSET_WIRED, ...HEADSET_WIRELESS],
-        dividerAfterIndex: HEADSET_WIRED.length - 1,
-        dividerLabel: '一般耳機  /  無線耳機 (AW)' },
+        dividerPoints: [
+          { afterIndex: HEADSET_WIRED.length - 1, label: '一般耳機  /  無線耳機 (AW)' }
+        ] },
       { id: 'aibus', name: 'AIBUS PIN', icon: '📌', colorClass: 'card-aibus', barClass: 'bar-aibus', tagColor: '#b03e4e',
         items: ['KH-A1','KH-A2','KH-A3','KH-A4','KH-A5','KH-A6','KH-A7','KH-A8','KH-A9','KH-A10','KH-A11','KH-A12'] },
       { id: 'boeing', name: 'BOEING PIN', icon: '🔩', colorClass: 'card-boeing', barClass: 'bar-boeing', tagColor: '#2c3e50',
@@ -803,6 +819,18 @@
       const validItems = category.items.filter(v => v && v.trim() !== '');
       const selectedSet = cart.get(category.id) || new Set();
 
+      // 建立分隔點索引對應表（只保留有效的分隔點）
+      const dividerMap = new Map();
+      if (Array.isArray(category.dividerPoints)) {
+        category.dividerPoints.forEach(dp => {
+          if (typeof dp.afterIndex === 'number' &&
+              dp.afterIndex >= 0 &&
+              dp.afterIndex < validItems.length - 1) {
+            dividerMap.set(dp.afterIndex, dp.label);
+          }
+        });
+      }
+
       validItems.forEach((itemValue, index) => {
         const tile = document.createElement('div');
         tile.className = 'item-tile' + (selectedSet.has(itemValue) ? ' in-cart' : '');
@@ -827,9 +855,10 @@
         });
         cartItemsGrid.appendChild(tile);
 
-        if (category.dividerAfterIndex === index && index < validItems.length - 1) {
+        // 若此索引為分隔點，插入紅線
+        if (dividerMap.has(index)) {
           cartItemsGrid.appendChild(
-            createCategoryDividerElement(category.dividerLabel, category.id === 'ipad')
+            createCategoryDividerElement(dividerMap.get(index), category.id === 'ipad')
           );
         }
       });
@@ -851,6 +880,15 @@
         if (!cart.has(cat.id)) return;
         const set = cart.get(cat.id);
         const validItems = cat.items.filter(v => set.has(v));
+
+        // 建立分隔點索引對應表
+        const dividerMap = new Map();
+        if (Array.isArray(cat.dividerPoints)) {
+          cat.dividerPoints.forEach(dp => {
+            if (typeof dp.afterIndex === 'number') dividerMap.set(dp.afterIndex, dp.label);
+          });
+        }
+
         validItems.forEach((itemValue) => {
           const originalIndex = cat.items.indexOf(itemValue);
 
@@ -884,14 +922,15 @@
             qrWrap.innerHTML = '<div class="err">QR 產生失敗</div>';
           }
 
-          if (cat.dividerAfterIndex === originalIndex) {
+          // 結帳畫面的紅線分隔（依分隔點）
+          if (dividerMap.has(originalIndex)) {
             const hasLaterSelected = cat.items.slice(originalIndex + 1).some(v => set.has(v));
             if (hasLaterSelected) {
               const divider = document.createElement('div');
               divider.className = cat.id === 'ipad' ? 'checkout-ipad-divider' : 'checkout-category-divider';
               divider.innerHTML = `
                 <div class="line"></div>
-                <div class="label">${cat.dividerLabel}</div>
+                <div class="label">${dividerMap.get(originalIndex)}</div>
                 <div class="line"></div>
               `;
               checkoutGrid.appendChild(divider);
